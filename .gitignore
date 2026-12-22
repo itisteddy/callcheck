@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+logs/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.netlify
+.DS_Store
+*.log
+.vite/
+apps/scorecard/dist/
+packages/*/dist/

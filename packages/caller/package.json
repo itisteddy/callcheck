@@ -1,0 +1,27 @@
+{
+  "name": "@callcheck/caller",
+  "version": "0.1.0",
+  "description": "CallCheck Caller: outbound Twilio calls, bidirectional Media Streams, and an offline dry-run harness.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "benchmark": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@callcheck/agent": "workspace:*",
+    "@callcheck/analyzer": "workspace:*",
+    "@callcheck/fix-kit": "workspace:*",
+    "ws": "^8.18.3"
+  }
+}

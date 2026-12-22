@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CallCheck — let every caller finish</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>CallCheck</strong>
+          <p>A voice agent that lets every caller finish, and proves it.</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="ghost" type="button">Light mode</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Twilio ConversationRelay · Track 1</p>
+        <h1>Call the line. Choose a mode. Finish the booking.</h1>
+        <p class="lede">
+          CallCheck is an appointment-rescheduling phone agent plus an open test harness.
+          Judges can dial the CallCheck Line, pick Default, Turn Detection, Patient, or Adaptive,
+          and watch every prompt, interruption, and mid-call config switch land in the call log.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#presets">Inspect the 4 presets</a>
+          <a class="button ghost" href="#calls">Open the live call log</a>
+        </div>
+      </section>
+
+      <section class="grid four" id="parts">
+        <article>
+          <h2>1. CallCheck Line</h2>
+          <p>A callable ConversationRelay agent that confirms identity, offers a new slot, and books the change.</p>
+        </article>
+        <article>
+          <h2>2. CallCheck Caller</h2>
+          <p>A synthetic caller that plays 8 kHz μ-law persona audio, with an offline dry-run against the Line.</p>
+        </article>
+        <article>
+          <h2>3. Public Scorecard</h2>
+          <p>Benchmark rows come from the Analyzer. Simulated runs are badged until live PSTN results replace them.</p>
+        </article>
+        <article>
+          <h2>4. Fix Kit</h2>
+          <p>Drop-in ConversationRelay presets, a mid-call disfluency detector, and accessible prompt patterns.</p>
+        </article>
+      </section>
+
+      <section id="presets">
+        <div class="section-head">
+          <h2>Mode inspector</h2>
+          <p>Four named stacks. Adaptive starts at Default and switches to Patient after disfluent speech.</p>
+        </div>
+        <div id="presetGrid" class="grid four"></div>
+      </section>
+
+      <section id="calls">
+        <div class="section-head">
+          <h2>Live call log</h2>
+          <p>Events stream from JSONL traces: setup, partials, prompts, interrupts, DTMF, config switches, agent turns, hang-up.</p>
+        </div>
+        <div class="split">
+          <aside>
+            <div class="toolbar">
+              <button id="refreshCalls" class="ghost" type="button">Refresh</button>
+              <label class="ghost file">
+                Replay JSONL
+                <input id="jsonlUpload" type="file" accept=".jsonl,application/json" />
+              </label>
+            </div>
+            <ul id="callList" class="call-list"></ul>
+          </aside>
+          <div>
+            <div id="callMeta" class="meta">Select a call or replay a JSONL trace.</div>
+            <ol id="eventStream" class="event-stream"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="scorecard">
+        <div class="section-head">
+          <h2>Public Scorecard</h2>
+          <p id="scorecardNote">Placeholder rows use the live schema. Run <code>pnpm benchmark --dry-run</code> to fill them.</p>
+        </div>
+        <p id="scorecardBadge" class="pill">Placeholder</p>
+        <div id="patienceCurve" class="table-wrap"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Persona</th>
+                <th>Scenario</th>
+                <th>N</th>
+                <th>Task success</th>
+                <th>Turn split</th>
+                <th>Barge-in</th>
+                <th>Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="scorecardBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>CallCheck is MIT-licensed. Mock mode runs with <code>MOCK_LLM=1</code> and needs no API keys.</p>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
