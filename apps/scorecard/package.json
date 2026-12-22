@@ -1,0 +1,13 @@
+{
+  "name": "@callcheck/scorecard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CallCheck public scorecard and live call inspector.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"console.log('scorecard is static; nothing to compile')\"",
+    "typecheck": "node -e \"console.log('scorecard is static; nothing to typecheck')\"",
+    "test": "node -e \"console.log('scorecard tests live in the workspace vitest run')\""
+  }
+}

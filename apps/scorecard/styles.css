@@ -1,0 +1,157 @@
+:root {
+  --bg: #0f1412;
+  --bg-elev: #18201c;
+  --ink: #e8efe9;
+  --muted: #9aada2;
+  --line: #2a3831;
+  --accent: #7dcea0;
+  --accent-2: #f0c36a;
+  --danger: #e08a7a;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f4f1ea;
+  --bg-elev: #fffdf8;
+  --ink: #1c241f;
+  --muted: #5c6b63;
+  --line: #ddd4c6;
+  --accent: #1f7a4d;
+  --accent-2: #9a6b12;
+  --danger: #a33b2b;
+  --shadow: 0 16px 40px rgba(40, 32, 18, 0.08);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(125, 206, 160, 0.12), transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.topbar, main, footer {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 8px;
+  gap: 16px;
+}
+
+.brand { display: flex; gap: 14px; align-items: center; }
+.brand p, .lede, .section-head p, footer, .meta, article p { color: var(--muted); }
+.brand p, .eyebrow, .meta, th, .pill, button, .button, label.file {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--accent), #2f6f8f);
+  box-shadow: var(--shadow);
+}
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 10px; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 16ch; }
+.hero { padding: 36px 0 20px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+.lede { max-width: 62ch; font-size: 1.15rem; }
+.hero-actions, .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.button, button, label.file {
+  border: 1px solid var(--line);
+  background: var(--accent);
+  color: #082015;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+html[data-theme="light"] .button:not(.ghost) { color: white; }
+.ghost, label.file {
+  background: transparent;
+  color: var(--ink);
+}
+.button.ghost { color: var(--ink); }
+label.file input { display: none; }
+
+.grid { display: grid; gap: 14px; margin: 18px 0 36px; }
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+article, .split, .table-wrap, .call-list, .event-stream, .meta {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+article { padding: 18px; }
+.section-head { margin-top: 12px; }
+
+.split {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  overflow: hidden;
+}
+.split aside { border-right: 1px solid var(--line); padding: 14px; }
+.call-list, .event-stream { list-style: none; margin: 12px 0 0; padding: 0; }
+.call-list { background: transparent; border: 0; }
+.call-list button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+html[data-theme="light"] .call-list button { color: var(--ink); }
+.call-list button.active { border-color: var(--accent); }
+.meta { margin: 14px; padding: 12px 14px; }
+.event-stream { margin: 0 14px 14px; padding: 8px 0; max-height: 480px; overflow: auto; }
+.event-stream li {
+  display: grid;
+  grid-template-columns: 92px 120px 1fr;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+.event-stream .type { color: var(--accent); }
+.event-stream .config_switch .type { color: var(--accent-2); }
+.event-stream .interrupt .type, .event-stream .error .type { color: var(--danger); }
+
+.table-wrap { overflow: auto; margin-bottom: 40px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.pill {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+}
+dl.preset { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.88rem; }
+dl.preset dt { color: var(--muted); }
+footer { padding: 10px 0 40px; }
+
+@media (max-width: 900px) {
+  .grid.four, .split { grid-template-columns: 1fr; }
+  .split aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .event-stream li { grid-template-columns: 1fr; }
+}

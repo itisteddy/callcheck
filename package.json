@@ -1,0 +1,32 @@
+{
+  "name": "callcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CallCheck: a Twilio ConversationRelay appointment agent, accessibility Fix Kit, and public scorecard.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" build",
+    "typecheck": "pnpm --filter @callcheck/fix-kit build && pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent dev",
+    "start": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent start",
+    "simulate": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent simulate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.19.1",
+    "@types/ws": "^8.18.1",
+    "eslint": "^9.39.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.49.0",
+    "vitest": "^3.2.4"
+  }
+}
