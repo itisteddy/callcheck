@@ -1,0 +1,108 @@
+export type BenchmarkMode = "simulated" | "live_pstn";
+export type StackId = "default" | "turn_detection" | "patient" | "adaptive";
+
+export interface ConfidenceInterval {
+  low: number;
+  high: number;
+}
+
+export interface LabeledTurn {
+  id: string;
+  intendedText: string;
+  startMs: number;
+  eouMs: number;
+  blockMs?: number;
+  slots?: Record<string, string>;
+}
+
+export interface VirtualEvent {
+  tMs: number;
+  type: "prompt" | "agent_turn" | "config_switch" | "hangup" | "caller_eou";
+  text?: string;
+  turnId?: string;
+  last?: boolean;
+}
+
+export interface AgentTraceEvent {
+  tsMs: number;
+  type: string;
+  text?: string;
+  name?: string;
+  args?: Record<string, string>;
+  result?: unknown;
+  reason?: string;
+  [key: string]: unknown;
+}
+
+export interface ScoredCallInput {
+  callSid: string;
+  stack: StackId;
+  persona: string;
+  scenario: string;
+  turns: LabeledTurn[];
+  virtualEvents: VirtualEvent[];
+  agentEvents: AgentTraceEvent[];
+  expectedSlots: Record<string, string>;
+  transcript?: string;
+}
+
+export interface CallMetrics {
+  prematureBargeIn: boolean;
+  turnSplit: boolean;
+  earlyHangup: boolean;
+  turnCompletion: boolean;
+  taskSuccess: boolean;
+  slotAccuracy: number;
+  responseLatencyMs: number | null;
+  repromptCount: number;
+  blockSurvived: boolean | null;
+}
+
+export interface ScoredCall {
+  callSid: string;
+  stack: StackId;
+  persona: string;
+  scenario: string;
+  metrics: CallMetrics;
+}
+
+export interface MetricSet {
+  prematureBargeInRate: number | null;
+  turnSplitRate: number | null;
+  silenceTimeoutRate: number | null;
+  turnCompletion: number | null;
+  taskSuccess: number | null;
+  transcriptAccuracy: number | null;
+  responseLatencyMs: number | null;
+  repromptCount: number | null;
+  slotAccuracy: number | null;
+}
+
+export interface ScorecardRow {
+  id: string;
+  stack: StackId;
+  label: string;
+  persona: string;
+  scenario: string;
+  n: number;
+  metrics: MetricSet;
+  ci95: ConfidenceInterval | null;
+  status: "complete";
+}
+
+export interface PatiencePoint {
+  stack: StackId;
+  seconds: number;
+  survivalRate: number | null;
+  n: number;
+  ci95: ConfidenceInterval | null;
+}
+
+export interface BenchmarkReport {
+  mode: BenchmarkMode;
+  generatedAt: string;
+  suite: string;
+  calls: ScoredCall[];
+  rows: ScorecardRow[];
+  patienceCurve: PatiencePoint[];
+}

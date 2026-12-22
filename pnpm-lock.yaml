@@ -44,6 +44,23 @@ importers:
         specifier: ^8.18.3
         version: 8.23.4
 
+  packages/analyzer: {}
+
+  packages/caller:
+    dependencies:
+      '@callcheck/agent':
+        specifier: workspace:*
+        version: link:../agent
+      '@callcheck/analyzer':
+        specifier: workspace:*
+        version: link:../analyzer
+      '@callcheck/fix-kit':
+        specifier: workspace:*
+        version: link:../fix-kit
+      ws:
+        specifier: ^8.18.3
+        version: 8.23.4
+
   packages/fix-kit: {}
 
 packages:

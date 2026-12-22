@@ -7,7 +7,7 @@ import { WebSocketServer, type WebSocket } from "ws";
 import { loadConfig, type AgentConfig } from "./config.js";
 import { validateTwilioSignature } from "./security/twilio-signature.js";
 import { ConversationSession } from "./session.js";
-import { placeholderScorecard } from "./scorecard-data.js";
+import { loadScorecardPayload } from "./scorecard-data.js";
 import { TelemetryLogger } from "./telemetry/logger.js";
 import { publicHttpUrl, publicWsUrl } from "./urls.js";
 
@@ -144,7 +144,7 @@ export async function startServer(overrides: Partial<AgentConfig> = {}): Promise
 
       if (req.method === "GET" && url.pathname === "/api/scorecard") {
         res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify({ rows: placeholderScorecard(), phase: 1 }));
+        res.end(JSON.stringify(loadScorecardPayload(config.benchmarkPath)));
         return;
       }
 

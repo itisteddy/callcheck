@@ -1,4 +1,4 @@
-import { startServer } from "./server.js";
+import { startServer } from "./lib.js";
 
 const running = await startServer();
 console.log(

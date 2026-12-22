@@ -4,6 +4,9 @@ const callList = document.getElementById("callList");
 const eventStream = document.getElementById("eventStream");
 const callMeta = document.getElementById("callMeta");
 const scorecardBody = document.getElementById("scorecardBody");
+const scorecardBadge = document.getElementById("scorecardBadge");
+const scorecardNote = document.getElementById("scorecardNote");
+const patienceCurve = document.getElementById("patienceCurve");
 const refreshCalls = document.getElementById("refreshCalls");
 const jsonlUpload = document.getElementById("jsonlUpload");
 
@@ -127,6 +130,19 @@ async function openCall(callSid) {
 async function loadScorecard() {
   const response = await fetch("/api/scorecard");
   const data = await response.json();
+  const source = data.source || "placeholder";
+  if (scorecardBadge) {
+    scorecardBadge.textContent =
+      source === "live_pstn" ? "Live PSTN" : source === "simulated" ? "Simulated" : "Placeholder";
+  }
+  if (scorecardNote) {
+    scorecardNote.textContent =
+      source === "simulated"
+        ? "These cells are from an offline dry-run. Live PSTN runs will replace them."
+        : source === "live_pstn"
+          ? "These cells are from live PSTN benchmark calls."
+          : "Placeholder rows use the live schema. Run pnpm benchmark --dry-run to fill them.";
+  }
   scorecardBody.innerHTML = data.rows
     .map((row) => {
       const metrics = row.metrics;
@@ -139,14 +155,38 @@ async function loadScorecard() {
         <td>${fmt(metrics.turnSplitRate)}</td>
         <td>${fmt(metrics.prematureBargeInRate)}</td>
         <td>${fmt(metrics.responseLatencyMs)}</td>
-        <td><span class="pill">${row.status}</span></td>
+        <td><span class="pill">${source === "placeholder" ? row.status : source}</span></td>
       </tr>`;
     })
     .join("");
+  if (patienceCurve) {
+    const points = data.patienceCurve || [];
+    if (!points.length) {
+      patienceCurve.innerHTML = "";
+    } else {
+      patienceCurve.innerHTML = `<table>
+        <thead><tr><th>Stack</th><th>Block</th><th>Survival</th><th>N</th></tr></thead>
+        <tbody>
+          ${points
+            .map(
+              (point) => `<tr>
+                <td>${point.stack}</td>
+                <td>${point.seconds}s</td>
+                <td>${fmt(point.survivalRate)}</td>
+                <td>${point.n}</td>
+              </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>`;
+    }
+  }
 }
 
 function fmt(value) {
-  return value === null || value === undefined ? "—" : String(value);
+  if (value === null || value === undefined) return "—";
+  if (typeof value === "number" && value <= 1) return `${Math.round(value * 1000) / 10}%`;
+  return String(value);
 }
 
 refreshCalls?.addEventListener("click", () => {

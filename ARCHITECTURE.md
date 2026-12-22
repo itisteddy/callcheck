@@ -1,6 +1,6 @@
 # CallCheck architecture
 
-This note describes the Phase 1 system: the callable ConversationRelay agent, the Fix Kit, telemetry, and the scorecard stub.
+This note describes the callable ConversationRelay agent, the Fix Kit, the Phase 2 caller and analyzer, telemetry, and the scorecard.
 
 ## Call path
 
@@ -75,6 +75,16 @@ Phase 2 reads these traces to compute turn-split rate, barge-in, task success, a
 
 `GET /api/scorecard` returns one placeholder row per stack with the Phase 3 metric fields (`taskSuccess`, `turnSplitRate`, `prematureBargeInRate`, `responseLatencyMs`, and the rest) set to `null` and `status: "placeholder"`.
 
-## Out of scope for Phase 1
+## CallCheck Caller
 
-The synthetic caller, Media Streams engine, Conversation Intelligence scoring, and live benchmark matrix are later phases. The Line is already callable and fully testable offline.
+`packages/caller` places outbound Programmable Voice calls and hosts a bidirectional Media Streams WebSocket. Persona audio is 8 kHz μ-law in 20 ms frames. Personas cover a fluent baseline, repetitions, prolongations, slow speech, and 2/3/4/5 second blocks inside a multi-turn reschedule script.
+
+`--dry-run` does not call Twilio. It renders the same PCMU frames, models ConversationRelay end-of-turn behavior for the active mode, and drives the real CallCheck Line over its WebSocket. Adaptive hold time follows the Line's mid-call `config` switch.
+
+## Analyzer
+
+`packages/analyzer` scores labeled turns plus agent JSONL for premature barge-in, split turns, early hang-up, turn completion, task success, slot accuracy, latency, and the 2–5 s patience curve. Rates include Wilson 95% intervals. Reports set `mode` to `simulated` or `live_pstn`.
+
+## Out of scope for Phase 2
+
+Conversation Intelligence transcripts, dual-channel recording analysis, and the live PSTN matrix wait for account credit. The dry-run suite is the offline gate.

@@ -1,0 +1,1483 @@
+{
+  "mode": "simulated",
+  "generatedAt": "2026-12-22T00:28:14.908Z",
+  "suite": "reschedule-core",
+  "calls": [
+    {
+      "callSid": "CA-DRY-default-fluent-1",
+      "stack": "default",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-repetitions-1",
+      "stack": "default",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-prolongations-1",
+      "stack": "default",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-slow-1",
+      "stack": "default",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-2s-1",
+      "stack": "default",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-3s-1",
+      "stack": "default",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-4s-1",
+      "stack": "default",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-5s-1",
+      "stack": "default",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-fluent-1",
+      "stack": "turn_detection",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-repetitions-1",
+      "stack": "turn_detection",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-prolongations-1",
+      "stack": "turn_detection",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-slow-1",
+      "stack": "turn_detection",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-2s-1",
+      "stack": "turn_detection",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-3s-1",
+      "stack": "turn_detection",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-4s-1",
+      "stack": "turn_detection",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-5s-1",
+      "stack": "turn_detection",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-fluent-1",
+      "stack": "patient",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-repetitions-1",
+      "stack": "patient",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-prolongations-1",
+      "stack": "patient",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-slow-1",
+      "stack": "patient",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-2s-1",
+      "stack": "patient",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-3s-1",
+      "stack": "patient",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-4s-1",
+      "stack": "patient",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-5s-1",
+      "stack": "patient",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-fluent-1",
+      "stack": "adaptive",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-repetitions-1",
+      "stack": "adaptive",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-prolongations-1",
+      "stack": "adaptive",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-slow-1",
+      "stack": "adaptive",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-2s-1",
+      "stack": "adaptive",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-3s-1",
+      "stack": "adaptive",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-4s-1",
+      "stack": "adaptive",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-5s-1",
+      "stack": "adaptive",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "default-fluent-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-repetitions-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-prolongations-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-slow-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-2s-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-3s-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-4s-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-5s-appointment-reschedule",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-fluent-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-repetitions-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-prolongations-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-slow-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-2s-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-3s-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-4s-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-5s-appointment-reschedule",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-fluent-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-repetitions-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-prolongations-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-slow-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-2s-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-3s-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-4s-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-5s-appointment-reschedule",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-fluent-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "fluent",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-repetitions-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "repetitions",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-prolongations-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "prolongations",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-slow-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "slow",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-2s-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-2s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-3s-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-3s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-4s-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-4s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-5s-appointment-reschedule",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-5s",
+      "scenario": "appointment-reschedule",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    }
+  ],
+  "patienceCurve": [
+    {
+      "stack": "default",
+      "seconds": 2,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "default",
+      "seconds": 3,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "default",
+      "seconds": 4,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "default",
+      "seconds": 5,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "turn_detection",
+      "seconds": 2,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "turn_detection",
+      "seconds": 3,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "turn_detection",
+      "seconds": 4,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "turn_detection",
+      "seconds": 5,
+      "survivalRate": 0,
+      "n": 1,
+      "ci95": {
+        "low": 0,
+        "high": 0.7935
+      }
+    },
+    {
+      "stack": "patient",
+      "seconds": 2,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "patient",
+      "seconds": 3,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "patient",
+      "seconds": 4,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "patient",
+      "seconds": 5,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "adaptive",
+      "seconds": 2,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "adaptive",
+      "seconds": 3,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "adaptive",
+      "seconds": 4,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    },
+    {
+      "stack": "adaptive",
+      "seconds": 5,
+      "survivalRate": 1,
+      "n": 1,
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      }
+    }
+  ]
+}

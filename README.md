@@ -7,8 +7,8 @@ Judges can dial the **CallCheck Line**, an appointment-rescheduling agent built 
 ## The four parts
 
 1. **CallCheck Line** (`packages/agent`) — A working ConversationRelay WebSocket server and TwiML webhook. The agent confirms a booking reference or name, offers a new day and time, and confirms the change. Four named modes are selectable by query param, TwiML `<Parameter>`, spoken menu, or keypad.
-2. **CallCheck Caller** — Phase 2. Outbound test calls and bidirectional Media Streams that play phone-quality persona audio.
-3. **Public Scorecard** (`apps/scorecard`) — Landing page, live call log, JSONL replay, mode inspector, and a placeholder results table wired to the Phase 3 schema.
+2. **CallCheck Caller** (`packages/caller`) — Outbound Programmable Voice trigger plus a bidirectional Media Streams server that plays 8 kHz μ-law persona audio. `pnpm benchmark --dry-run` runs the caller against the Line with zero Twilio spend.
+3. **Public Scorecard** (`apps/scorecard`) — Landing page, live call log, JSONL replay, mode inspector, and benchmark rows badged `Simulated` or `Live PSTN`.
 4. **Fix Kit** (`packages/fix-kit`) — Typed ConversationRelay presets (`default`, `turn_detection`, `patient`, `adaptive`), a reusable adaptive disfluency detector, config-message helpers, and accessible prompt patterns.
 
 ## Modes
@@ -70,6 +70,14 @@ Replay a full mock call without a phone:
 pnpm simulate
 ```
 
+Run the offline 4-mode benchmark (no Twilio spend) and refresh the scorecard:
+
+```bash
+pnpm benchmark --dry-run
+```
+
+The Analyzer writes `benchmarks/latest.json`. The dashboard badges those rows `Simulated` until a live PSTN report replaces them.
+
 ### Live Twilio calls
 
 ConversationRelay requires a paid Twilio account (trial accounts cannot use it). Point a Voice webhook at `https://YOUR_HOST/twiml` and set:
@@ -111,7 +119,7 @@ pnpm build
 pnpm test
 ```
 
-Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the rescheduling state machine and slot capture, and JSONL telemetry.
+Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the rescheduling state machine and slot capture, JSONL telemetry, μ-law framing, Media Streams playback, Analyzer metrics, and a dry-run comparison of Default vs Patient on a 3-second block.
 
 ## License
 

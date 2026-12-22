@@ -27,6 +27,7 @@ async function boot(mode: "default" | "turn_detection" | "patient" | "adaptive" 
     logDir,
     allowInsecureWs: true,
     scorecardDir: path.resolve("apps/scorecard"),
+    benchmarkPath: path.join(logDir, "missing-benchmark.json"),
   });
   servers.push(running);
   return running;

@@ -11,13 +11,14 @@
   },
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" build",
-    "typecheck": "pnpm --filter @callcheck/fix-kit build && pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" typecheck",
+    "typecheck": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/analyzer build && pnpm --filter @callcheck/agent build && pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" typecheck",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent dev",
     "start": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent start",
-    "simulate": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent simulate"
+    "simulate": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent simulate",
+    "benchmark": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/analyzer build && pnpm --filter @callcheck/agent build && pnpm --filter @callcheck/caller benchmark"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

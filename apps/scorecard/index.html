@@ -41,11 +41,11 @@
         </article>
         <article>
           <h2>2. CallCheck Caller</h2>
-          <p>Phase 2 adds a synthetic caller that plays phone-quality audio of fluent, slow, and disfluent speech.</p>
+          <p>A synthetic caller that plays 8 kHz μ-law persona audio, with an offline dry-run against the Line.</p>
         </article>
         <article>
           <h2>3. Public Scorecard</h2>
-          <p>This dashboard already speaks the Phase 3 results schema. Live benchmark cells fill in after the harness lands.</p>
+          <p>Benchmark rows come from the Analyzer. Simulated runs are badged until live PSTN results replace them.</p>
         </article>
         <article>
           <h2>4. Fix Kit</h2>
@@ -87,8 +87,10 @@
       <section id="scorecard">
         <div class="section-head">
           <h2>Public Scorecard</h2>
-          <p>Placeholder rows use the live Phase 3 schema. Metrics stay empty until benchmark runs are published.</p>
+          <p id="scorecardNote">Placeholder rows use the live schema. Run <code>pnpm benchmark --dry-run</code> to fill them.</p>
         </div>
+        <p id="scorecardBadge" class="pill">Placeholder</p>
+        <div id="patienceCurve" class="table-wrap"></div>
         <div class="table-wrap">
           <table>
             <thead>

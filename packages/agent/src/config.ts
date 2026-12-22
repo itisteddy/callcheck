@@ -24,6 +24,7 @@ export interface AgentConfig {
   allowInsecureWs: boolean;
   logDir: string;
   scorecardDir: string;
+  benchmarkPath: string;
 }
 
 function envFlag(name: string, fallback = false): boolean {
@@ -66,5 +67,9 @@ export function loadConfig(overrides: Partial<AgentConfig> = {}): AgentConfig {
       overrides.scorecardDir ??
       process.env.CALLCHECK_SCORECARD_DIR ??
       path.resolve(REPO_ROOT, "apps/scorecard"),
+    benchmarkPath:
+      overrides.benchmarkPath ??
+      process.env.CALLCHECK_BENCHMARK_PATH ??
+      path.resolve(REPO_ROOT, "benchmarks/latest.json"),
   };
 }

@@ -5,6 +5,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@callcheck/fix-kit": path.resolve("packages/fix-kit/src/index.ts"),
+      "@callcheck/agent": path.resolve("packages/agent/src/lib.ts"),
+      "@callcheck/analyzer": path.resolve("packages/analyzer/src/index.ts"),
     },
   },
   test: {
