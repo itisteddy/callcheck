@@ -18,4 +18,9 @@ describe("slot capture", () => {
   it("normalizes 2:30 pm", () => {
     expect(extractTime("2:30 pm")).toBe("2:30 PM");
   });
+
+  it("captures prescription numbers and keypad slots", () => {
+    expect(captureSlots("refill RX-4401").rx).toBe("RX-4401");
+    expect(captureSlots("four four zero one prescription").rx).toBe("RX-4401");
+  });
 });

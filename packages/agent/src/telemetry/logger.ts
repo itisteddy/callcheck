@@ -8,6 +8,7 @@ export type TelemetryEventType =
   | "interrupt"
   | "dtmf"
   | "config_switch"
+  | "turn_hold"
   | "agent_turn"
   | "tool_call"
   | "speaker"

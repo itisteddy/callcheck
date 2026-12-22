@@ -1,11 +1,20 @@
-import { generateConversationRelayTwiml, MODE_PRESETS, parseMode } from "@callcheck/fix-kit";
+import {
+  NODE_CONFIG_HELPER,
+  PYTHON_CONFIG_HELPER,
+  allTwimlSnippets,
+  generateConversationRelayTwiml,
+  MODE_PRESETS,
+  parseMode,
+} from "@callcheck/fix-kit";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
 import { loadConfig, type AgentConfig } from "./config.js";
+import { OutboundGuard } from "./security/outbound-guard.js";
 import { validateTwilioSignature } from "./security/twilio-signature.js";
+import { parseScenario } from "./llm/mock.js";
 import { ConversationSession } from "./session.js";
 import { loadScorecardPayload } from "./scorecard-data.js";
 import { TelemetryLogger } from "./telemetry/logger.js";
@@ -62,14 +71,27 @@ export async function startServer(overrides: Partial<AgentConfig> = {}): Promise
   const telemetry = new TelemetryLogger(config.logDir);
   telemetry.loadFromDisk();
   const scorecardDir = resolveScorecardDir(config);
+  const outboundGuard = new OutboundGuard({
+    allowlist: config.outboundAllowlist,
+    rateLimit: config.outboundRateLimit,
+    windowMs: config.outboundRateWindowMs,
+  });
 
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
 
-      if (req.method === "GET" && url.pathname === "/health") {
+      if (req.method === "GET" && (url.pathname === "/health" || url.pathname === "/healthz")) {
         res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify({ ok: true, service: "callcheck-line" }));
+        res.end(
+          JSON.stringify({
+            ok: true,
+            service: "callcheck-line",
+            mode: config.mode,
+            scenario: config.scenario,
+            mockLlm: config.mockLlm,
+          }),
+        );
         return;
       }
 
@@ -92,6 +114,9 @@ export async function startServer(overrides: Partial<AgentConfig> = {}): Promise
         }
 
         const modeParam = url.searchParams.get("mode") ?? form.mode ?? undefined;
+        const scenario = parseScenario(
+          url.searchParams.get("scenario") ?? form.scenario ?? config.scenario,
+        );
         const explicitMenu = modeParam === "menu";
         const mode = explicitMenu || !modeParam ? (explicitMenu ? "adaptive" : config.mode) : parseMode(modeParam, config.mode);
         const twiml = generateConversationRelayTwiml({
@@ -99,6 +124,7 @@ export async function startServer(overrides: Partial<AgentConfig> = {}): Promise
           mode,
           parameterMode: explicitMenu || !modeParam ? "menu" : mode,
           actionUrl: publicHttpUrl(req, config, "/connect-action"),
+          extraParameters: { scenario },
         });
 
         res.writeHead(200, { "content-type": "text/xml; charset=utf-8" });
@@ -145,6 +171,50 @@ export async function startServer(overrides: Partial<AgentConfig> = {}): Promise
       if (req.method === "GET" && url.pathname === "/api/scorecard") {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify(loadScorecardPayload(config.benchmarkPath)));
+        return;
+      }
+
+      if (req.method === "GET" && url.pathname === "/api/fix-kit") {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            twiml: allTwimlSnippets({
+              websocketUrl: publicWsUrl(req, config),
+              actionUrl: publicHttpUrl(req, config, "/connect-action"),
+            }),
+            node: NODE_CONFIG_HELPER,
+            python: PYTHON_CONFIG_HELPER,
+          }),
+        );
+        return;
+      }
+
+      if (req.method === "POST" && url.pathname === "/callback") {
+        const body = await readBody(req);
+        const form = parseForm(body);
+        if (config.validateTwilioSignature && config.twilioAuthToken) {
+          const signature = req.headers["x-twilio-signature"];
+          const valid = validateTwilioSignature(
+            config.twilioAuthToken,
+            Array.isArray(signature) ? signature[0] : signature,
+            publicHttpUrl(req, config, url.pathname + url.search),
+            form,
+          );
+          if (!valid) {
+            res.writeHead(403, { "content-type": "text/plain" });
+            res.end("Invalid Twilio signature");
+            return;
+          }
+        }
+        const destination = form.To ?? form.to ?? url.searchParams.get("to") ?? "";
+        const decision = outboundGuard.check(destination);
+        if (!decision.ok) {
+          res.writeHead(decision.status, { "content-type": "application/json" });
+          res.end(JSON.stringify({ ok: false, error: decision.error }));
+          return;
+        }
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, to: destination, queued: false, reason: "dry-run-guard" }));
         return;
       }
 

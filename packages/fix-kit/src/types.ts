@@ -51,7 +51,8 @@ export type DisfluencyKind =
   | "block"
   | "filler"
   | "split_turn"
-  | "incomplete_turn";
+  | "incomplete_turn"
+  | "slow_speech";
 
 export interface DisfluencySignal {
   kind: DisfluencyKind;

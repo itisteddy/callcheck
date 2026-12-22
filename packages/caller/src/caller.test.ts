@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { WebSocket } from "ws";
 import { createOutboundCall } from "./outbound.js";
 import { FRAME_SAMPLES, framesForDuration, linearToMulaw, silenceFrame } from "./mulaw.js";
-import { renderTurnFrames, RESCHEDULE_SCENARIO } from "./personas.js";
+import { renderTurnFrames, RESCHEDULE_SCENARIO, PHARMACY_SCENARIO } from "./personas.js";
+import { applyLineNoise, framesFromMulaw, loadAudioFixture, writeMulawFixture } from "./fixtures.js";
+import { assertBudget, estimateLiveCost, parseMaxCostUsd } from "./cost.js";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { startCallerServer } from "./server.js";
 import { buildCallerTwiml } from "./twiml.js";
 import { runDryRunSuite } from "./dry-run.js";
@@ -22,6 +27,29 @@ describe("μ-law frames", () => {
     const silence = framesForDuration(3000, "silence");
     expect(silence).toHaveLength(150);
     expect(frames.length).toBeGreaterThan(silence.length);
+  });
+});
+
+describe("audio fixtures and budget guard", () => {
+  it("loads a μ-law fixture as 160-byte frames and can mix line noise", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "callcheck-fix-"));
+    const file = path.join(dir, "tone.ulaw");
+    const frames = renderTurnFrames(RESCHEDULE_SCENARIO.turnsFor("fluent")[0]!);
+    writeMulawFixture(file, frames);
+    const loaded = loadAudioFixture(file);
+    expect(loaded[0]).toHaveLength(160);
+    const noisy = loadAudioFixture(file, { noiseDbFs: -50, seed: 7 });
+    expect(noisy.length).toBe(loaded.length);
+    expect(applyLineNoise(Buffer.concat(loaded), -50, 7).length).toBe(Buffer.concat(loaded).length);
+    expect(framesFromMulaw(Buffer.concat(loaded)).length).toBe(loaded.length);
+  });
+
+  it("estimates live cost and refuses to overspend the cap", () => {
+    const estimate = estimateLiveCost(64);
+    expect(estimate.usd).toBeGreaterThan(0);
+    expect(() => assertBudget(estimate, 0.01)).toThrow(/exceeds/);
+    expect(parseMaxCostUsd(["--max-cost-usd", "25"])).toBe(25);
+    expect(PHARMACY_SCENARIO.expectedSlots.rx).toBe("RX-4401");
   });
 });
 
@@ -89,6 +117,7 @@ describe("dry-run against the CallCheck Line", () => {
     const calls = await runDryRunSuite({
       modes: ["default", "patient"],
       personas: ["block-3s"],
+      scenarios: [RESCHEDULE_SCENARIO],
       repeats: 1,
     });
     const baseline = calls.find((call) => call.stack === "default");

@@ -1,6 +1,11 @@
 import { SPOKEN } from "@callcheck/fix-kit";
 import { bookingStore, type Appointment } from "../booking/store.js";
-import { captureSlots, digitsToReference, type CapturedSlots } from "../booking/slots.js";
+import {
+  captureDtmfSlot,
+  captureSlots,
+  digitsToReference,
+  type CapturedSlots,
+} from "../booking/slots.js";
 
 export type ConversationPhase =
   | "identify"
@@ -50,6 +55,11 @@ export function handleConversationTurn(
     }
     if (dtmfDigits.includes("*")) {
       slots.negative = true;
+    }
+    if (state.phase === "choose_slot") {
+      const mapped = captureDtmfSlot(dtmfDigits);
+      if (mapped.day) slots.day = mapped.day;
+      if (mapped.time) slots.time = mapped.time;
     }
   }
 
@@ -112,7 +122,9 @@ export function handleConversationTurn(
     const day = slots.day ?? state.pendingDay;
     const time = slots.time ?? state.pendingTime;
     if (!day || !time) {
-      const say = SPOKEN.askSlot;
+      const say = day
+        ? `I have ${day}. What time should I use? You can say a time or press a keypad option.`
+        : SPOKEN.askSlot;
       return {
         say,
         state: { ...state, pendingDay: day, pendingTime: time, lastPrompt: say },

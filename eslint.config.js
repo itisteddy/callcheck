@@ -9,10 +9,20 @@ export default tseslint.config(
       "**/node_modules/**",
       "apps/scorecard/public/**",
       "apps/scorecard/app.js",
+      "apps/scorecard/dist/**",
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ["**/*.mjs", "apps/scorecard/build.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+  },
   {
     files: ["**/*.ts"],
     rules: {

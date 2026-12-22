@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: callcheck
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MOCK_LLM
+        value: "1"
+      - key: CALLCHECK_MODE
+        value: adaptive
+      - key: VALIDATE_TWILIO_SIGNATURE
+        value: "1"
+      - key: ALLOW_INSECURE_WS
+        value: "0"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: PUBLIC_WS_URL
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
