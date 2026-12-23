@@ -1,4 +1,5 @@
-import { parseMode, type CallCheckMode } from "@callcheck/fix-kit";
+import { DEFAULT_TURN_HOLD_MS, parseMode, type CallCheckMode } from "@callcheck/fix-kit";
+import { parseScenario, type CallScenario } from "./llm/mock.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,6 +12,7 @@ export interface AgentConfig {
   host: string;
   port: number;
   mode: CallCheckMode;
+  scenario: CallScenario;
   mockLlm: boolean;
   llmProvider: LlmProviderName;
   llmModel: string;
@@ -22,6 +24,10 @@ export interface AgentConfig {
   twilioAuthToken?: string;
   validateTwilioSignature: boolean;
   allowInsecureWs: boolean;
+  turnHoldMs: number;
+  outboundAllowlist: string[];
+  outboundRateLimit: number;
+  outboundRateWindowMs: number;
   logDir: string;
   scorecardDir: string;
   benchmarkPath: string;
@@ -50,6 +56,7 @@ export function loadConfig(overrides: Partial<AgentConfig> = {}): AgentConfig {
     host: overrides.host ?? process.env.HOST ?? "0.0.0.0",
     port: overrides.port ?? Number(process.env.PORT ?? 8080),
     mode: overrides.mode ?? parseMode(process.env.CALLCHECK_MODE, "adaptive"),
+    scenario: overrides.scenario ?? parseScenario(process.env.CALLCHECK_SCENARIO),
     mockLlm: mockLlm || llmProvider === "mock",
     llmProvider: mockLlm ? "mock" : llmProvider,
     llmModel: overrides.llmModel ?? process.env.LLM_MODEL ?? defaultModels[mockLlm ? "mock" : llmProvider],
@@ -62,6 +69,16 @@ export function loadConfig(overrides: Partial<AgentConfig> = {}): AgentConfig {
     validateTwilioSignature:
       overrides.validateTwilioSignature ?? envFlag("VALIDATE_TWILIO_SIGNATURE", false),
     allowInsecureWs: overrides.allowInsecureWs ?? envFlag("ALLOW_INSECURE_WS", true),
+    turnHoldMs: overrides.turnHoldMs ?? Number(process.env.TURN_HOLD_MS ?? DEFAULT_TURN_HOLD_MS),
+    outboundAllowlist:
+      overrides.outboundAllowlist ??
+      (process.env.OUTBOUND_ALLOWLIST ?? "")
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    outboundRateLimit: overrides.outboundRateLimit ?? Number(process.env.OUTBOUND_RATE_LIMIT ?? 8),
+    outboundRateWindowMs:
+      overrides.outboundRateWindowMs ?? Number(process.env.OUTBOUND_RATE_WINDOW_MS ?? 60_000),
     logDir: overrides.logDir ?? process.env.CALLCHECK_LOG_DIR ?? path.resolve(REPO_ROOT, "logs"),
     scorecardDir:
       overrides.scorecardDir ??

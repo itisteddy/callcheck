@@ -36,7 +36,7 @@ In `adaptive` mode the agent feeds every partial, final prompt, and client-speak
 
 Twilio applies turn-taking updates at the end of the caller's current turn. The agent logs a `config_switch` event with the detector score and signals.
 
-Patient numbers are starting values for Phase 1. Phase 3 replaces them with measurements from the caller suite.
+Patient numbers remain the measured starting preset. The Phase 3 caller suite scores them across appointment rescheduling and pharmacy refill.
 
 ## Dialogue and tools
 
@@ -85,6 +85,15 @@ Phase 2 reads these traces to compute turn-split rate, barge-in, task success, a
 
 `packages/analyzer` scores labeled turns plus agent JSONL for premature barge-in, split turns, early hang-up, turn completion, task success, slot accuracy, latency, and the 2–5 s patience curve. Rates include Wilson 95% intervals. Reports set `mode` to `simulated` or `live_pstn`.
 
-## Out of scope for Phase 2
+## Phase 3 additions
+
+- Turn aggregator in the Fix Kit, wired into the Line so incomplete finals wait for a continuation.
+- Held-out detector precision and recall, written into `benchmarks/latest.json`.
+- Pharmacy refill scenario with mock backend verification.
+- μ-law fixture loader, optional -50 dBFS line noise, and `--max-cost-usd`.
+- Scorecard headline table, visual patience curve, and JSONL timeline inspector.
+- `/healthz`, optional Twilio signature validation, and outbound callback allowlist/rate limits.
+
+## Still waiting on live credit
 
 Conversation Intelligence transcripts, dual-channel recording analysis, and the live PSTN matrix wait for account credit. The dry-run suite is the offline gate.

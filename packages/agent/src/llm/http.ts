@@ -1,4 +1,10 @@
-import { buildRescheduleSystemPrompt, getPreset, type CallCheckMode } from "@callcheck/fix-kit";
+import {
+  buildPharmacySystemPrompt,
+  buildRescheduleSystemPrompt,
+  getPreset,
+  type CallCheckMode,
+} from "@callcheck/fix-kit";
+import type { CallScenario } from "./mock.js";
 import type { AgentConfig } from "../config.js";
 import { executeTool, TOOL_DEFINITIONS } from "./tools.js";
 import type { ChatMessage, LlmAdapter, LlmTurnInput, LlmTurnOutput } from "./types.js";
@@ -219,8 +225,15 @@ function safeJson(value: string | undefined): unknown {
   }
 }
 
-export function createHttpLlmAdapter(config: AgentConfig, mode: CallCheckMode): LlmAdapter {
-  const systemPrompt = buildRescheduleSystemPrompt({ modeLabel: getPreset(mode).label });
+export function createHttpLlmAdapter(
+  config: AgentConfig,
+  mode: CallCheckMode,
+  scenario: CallScenario = "appointment-reschedule",
+): LlmAdapter {
+  const systemPrompt =
+    scenario === "pharmacy-refill"
+      ? buildPharmacySystemPrompt({ modeLabel: getPreset(mode).label })
+      : buildRescheduleSystemPrompt({ modeLabel: getPreset(mode).label });
 
   if (config.llmProvider === "anthropic") {
     if (!config.anthropicApiKey) {

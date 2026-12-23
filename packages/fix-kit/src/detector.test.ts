@@ -25,6 +25,20 @@ describe("DisfluencyDetector", () => {
     expect(snapshot.detected).toBe(false);
   });
 
+  it("flags slow speech from growing partial gaps", () => {
+    const detector = new DisfluencyDetector();
+    detector.observe({ timestampMs: 0, text: "My", last: false, event: "prompt" });
+    detector.observe({ timestampMs: 500, text: "My reference", last: false, event: "prompt" });
+    const snapshot = detector.observe({
+      timestampMs: 1100,
+      text: "My reference is REF-1042",
+      last: false,
+      event: "prompt",
+    });
+    expect(snapshot.signals.some((signal) => signal.kind === "slow_speech")).toBe(true);
+    expect(snapshot.detected).toBe(true);
+  });
+
   it("detects a split turn across two final prompts", () => {
     const detector = new DisfluencyDetector();
     detector.observe({

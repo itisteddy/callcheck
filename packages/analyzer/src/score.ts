@@ -66,20 +66,31 @@ export function scoreCall(input: ScoredCallInput): ScoredCall {
       ),
   );
 
-  const reschedule = [...input.agentEvents]
+  const completion = [...input.agentEvents]
     .reverse()
-    .find((event) => event.type === "tool_call" && event.name === "reschedule_appointment");
-  const result = reschedule?.result as { day?: string; time?: string; reference?: string } | undefined;
+    .find(
+      (event) =>
+        event.type === "tool_call" &&
+        (event.name === "reschedule_appointment" || event.name === "schedule_refill"),
+    );
+  const raw = completion?.result as Record<string, string> | undefined;
+  const result: Record<string, string | undefined> | undefined = raw
+    ? {
+        ...raw,
+        day: raw.day ?? raw.pickupDay,
+        time: raw.time ?? raw.pickupTime,
+        reference: raw.reference,
+        rx: raw.rx,
+      }
+    : undefined;
   const taskSuccess = Boolean(
     result &&
-      result.reference === input.expectedSlots.reference &&
-      result.day === input.expectedSlots.day &&
-      result.time === input.expectedSlots.time,
+      Object.entries(input.expectedSlots).every(([key, value]) => String(result[key] ?? "") === value),
   );
 
   const slotHits = Object.entries(input.expectedSlots).filter(([key, value]) => {
     if (!result) return false;
-    return String((result as Record<string, string>)[key] ?? "") === value;
+    return String(result[key] ?? "") === value;
   }).length;
   const slotAccuracy = Object.keys(input.expectedSlots).length
     ? Number((slotHits / Object.keys(input.expectedSlots).length).toFixed(4))
@@ -151,9 +162,50 @@ function aggregate(calls: ScoredCall[], stack: StackId, persona: string, scenari
   };
 }
 
+function headlineRows(calls: ScoredCall[]): NonNullable<BenchmarkReport["headline"]> {
+  const stacks: StackId[] = ["default", "turn_detection", "patient", "adaptive"];
+  const fluentDefault = mean(
+    calls
+      .filter((call) => call.stack === "default" && call.persona === "fluent")
+      .map((call) => call.metrics.responseLatencyMs)
+      .filter((value): value is number => value !== null),
+  );
+  return stacks.map((stack) => {
+    const group = calls.filter((call) => call.stack === stack);
+    const success = group.filter((call) => call.metrics.taskSuccess).length;
+    const splits = group.filter((call) => call.metrics.turnSplit).length;
+    const barge = group.filter((call) => call.metrics.prematureBargeIn).length;
+    const fluentLatency = mean(
+      group
+        .filter((call) => call.persona === "fluent")
+        .map((call) => call.metrics.responseLatencyMs)
+        .filter((value): value is number => value !== null),
+    );
+    return {
+      stack,
+      n: group.length,
+      taskSuccess: rate(success, group.length),
+      turnSplitRate: rate(splits, group.length),
+      prematureBargeInRate: rate(barge, group.length),
+      fluentLatencyMs: fluentLatency,
+      fluentLatencyCostMs:
+        fluentLatency !== null && fluentDefault !== null
+          ? Number((fluentLatency - fluentDefault).toFixed(2))
+          : null,
+      ci95: wilsonInterval(success, group.length),
+    };
+  });
+}
+
 export function buildReport(
   calls: ScoredCall[],
-  options: { mode: BenchmarkMode; suite?: string; generatedAt?: string },
+  options: {
+    mode: BenchmarkMode;
+    suite?: string;
+    generatedAt?: string;
+    detector?: BenchmarkReport["detector"];
+    cost?: BenchmarkReport["cost"];
+  },
 ): BenchmarkReport {
   const groups = new Map<string, ScoredCall[]>();
   for (const call of calls) {
@@ -192,5 +244,8 @@ export function buildReport(
     calls,
     rows,
     patienceCurve,
+    headline: headlineRows(calls),
+    detector: options.detector,
+    cost: options.cost,
   };
 }

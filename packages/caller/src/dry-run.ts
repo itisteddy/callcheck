@@ -1,4 +1,4 @@
-import { bookingStore, startServer, type RunningServer } from "@callcheck/agent";
+import { bookingStore, pharmacyStore, startServer, type RunningServer } from "@callcheck/agent";
 import {
   scoreCall,
   type AgentTraceEvent,
@@ -18,9 +18,11 @@ import {
   PERSONA_IDS,
   renderTurnFrames,
   RESCHEDULE_SCENARIO,
+  SCENARIOS,
   turnDurationMs,
   type CallerTurn,
   type PersonaId,
+  type Scenario,
 } from "./personas.js";
 
 class Inbox {
@@ -43,7 +45,7 @@ class Inbox {
     });
   }
 
-  next(timeoutMs = 4000): Promise<Record<string, unknown>> {
+  next(timeoutMs = 6000): Promise<Record<string, unknown>> {
     const queued = this.queue.shift();
     if (queued) return Promise.resolve(queued);
     return new Promise((resolve, reject) => {
@@ -70,6 +72,7 @@ class Inbox {
 export interface DryRunOptions {
   modes?: CallCheckMode[];
   personas?: PersonaId[];
+  scenarios?: Scenario[];
   repeats?: number;
   logDir?: string;
 }
@@ -227,9 +230,11 @@ export async function runDryRunCall(
   mode: CallCheckMode,
   persona: PersonaId,
   repeat: number,
+  scenario: Scenario = RESCHEDULE_SCENARIO,
 ): Promise<DryRunCall> {
   bookingStore.reset();
-  const callSid = `CA-DRY-${mode}-${persona}-${repeat}`;
+  pharmacyStore.reset();
+  const callSid = `CA-DRY-${mode}-${persona}-${scenario.id}-${repeat}`;
   const { socket, inbox } = await connect(server.port);
   const clock = { tMs: 0 };
   const virtualEvents: VirtualEvent[] = [];
@@ -243,7 +248,7 @@ export async function runDryRunCall(
       from: "+15555550100",
       to: "+15555550101",
       direction: "inbound",
-      customParameters: { mode },
+      customParameters: { mode, scenario: scenario.id },
     }),
   );
   await inbox.collectUntil((message) => message.type === "text");
@@ -252,7 +257,7 @@ export async function runDryRunCall(
   socket.send(JSON.stringify({ type: "info", name: "agentSpeaking", value: "off" }));
 
   let patientActive = mode === "patient";
-  for (const turn of RESCHEDULE_SCENARIO.turnsFor(persona)) {
+  for (const turn of scenario.turnsFor(persona)) {
     patientActive = await playTurn(
       turn,
       mode,
@@ -274,11 +279,11 @@ export async function runDryRunCall(
     callSid,
     stack: mode as StackId,
     persona,
-    scenario: RESCHEDULE_SCENARIO.id,
+    scenario: scenario.id,
     turns: labeled,
     virtualEvents,
     agentEvents,
-    expectedSlots: RESCHEDULE_SCENARIO.expectedSlots,
+    expectedSlots: scenario.expectedSlots,
   });
   return { scored, callSid };
 }
@@ -286,6 +291,7 @@ export async function runDryRunCall(
 export async function runDryRunSuite(options: DryRunOptions = {}): Promise<ScoredCall[]> {
   const modes = options.modes ?? [...CALLCHECK_MODES];
   const personas = options.personas ?? [...PERSONA_IDS];
+  const scenarios = options.scenarios ?? [...SCENARIOS];
   const repeats = options.repeats ?? 1;
   const logDir = options.logDir ?? fs.mkdtempSync(path.join(os.tmpdir(), "callcheck-bench-"));
   const server = await startServer({
@@ -300,11 +306,13 @@ export async function runDryRunSuite(options: DryRunOptions = {}): Promise<Score
 
   const scored: ScoredCall[] = [];
   try {
-    for (const mode of modes) {
-      for (const persona of personas) {
-        for (let repeat = 1; repeat <= repeats; repeat += 1) {
-          const result = await runDryRunCall(server, mode, persona, repeat);
-          scored.push(result.scored);
+    for (const scenario of scenarios) {
+      for (const mode of modes) {
+        for (const persona of personas) {
+          for (let repeat = 1; repeat <= repeats; repeat += 1) {
+            const result = await runDryRunCall(server, mode, persona, repeat, scenario);
+            scored.push(result.scored);
+          }
         }
       }
     }

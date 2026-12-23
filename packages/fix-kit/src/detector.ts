@@ -17,6 +17,8 @@ const INCOMPLETE_TAILS = new Set([
   "and",
   "or",
   "but",
+  "at",
+  "on",
   "um",
   "uh",
 ]);
@@ -24,6 +26,8 @@ const INCOMPLETE_TAILS = new Set([
 const DETECTION_THRESHOLD = 1.0;
 const SPLIT_TURN_WINDOW_MS = 1800;
 const BLOCK_GAP_MS = 900;
+const SLOW_GAP_MS = 400;
+const SLOW_PARTIALS_NEEDED = 2;
 
 function tokenize(text: string): string[] {
   return text
@@ -109,6 +113,7 @@ export class DisfluencyDetector {
   private lastPartialText = "";
   private speaking = false;
   private seenKinds = new Set<string>();
+  private slowGaps = 0;
 
   observe(observation: DetectorObservation): DetectorSnapshot {
     if (observation.event === "speaker") {
@@ -149,7 +154,18 @@ export class DisfluencyDetector {
         this.addSignal({
           kind: "block",
           evidence: `held partial "${text}"`,
-          weight: 0.8,
+          weight: 1.0,
+        });
+      } else if (
+        this.lastPartialAt !== undefined &&
+        observation.timestampMs - this.lastPartialAt >= SLOW_GAP_MS &&
+        text !== this.lastPartialText
+      ) {
+        this.slowGaps += 1;
+        this.addSignal({
+          kind: "slow_speech",
+          evidence: `partial gap ${observation.timestampMs - this.lastPartialAt}ms`,
+          weight: this.slowGaps >= SLOW_PARTIALS_NEEDED ? 1.0 : 0.6,
         });
       }
       this.lastPartialAt = observation.timestampMs;
@@ -181,6 +197,7 @@ export class DisfluencyDetector {
     this.lastPartialAt = undefined;
     this.lastPartialText = "";
     this.speaking = false;
+    this.slowGaps = 0;
     return this.snapshot();
   }
 

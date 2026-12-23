@@ -1,10 +1,10 @@
 {
   "mode": "simulated",
-  "generatedAt": "2026-12-22T00:28:14.908Z",
-  "suite": "reschedule-core",
+  "generatedAt": "2026-12-22T19:15:50.581Z",
+  "suite": "reschedule-pharmacy",
   "calls": [
     {
-      "callSid": "CA-DRY-default-fluent-1",
+      "callSid": "CA-DRY-default-fluent-appointment-reschedule-1",
       "stack": "default",
       "persona": "fluent",
       "scenario": "appointment-reschedule",
@@ -21,7 +21,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-repetitions-1",
+      "callSid": "CA-DRY-default-repetitions-appointment-reschedule-1",
       "stack": "default",
       "persona": "repetitions",
       "scenario": "appointment-reschedule",
@@ -38,7 +38,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-prolongations-1",
+      "callSid": "CA-DRY-default-prolongations-appointment-reschedule-1",
       "stack": "default",
       "persona": "prolongations",
       "scenario": "appointment-reschedule",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-slow-1",
+      "callSid": "CA-DRY-default-slow-appointment-reschedule-1",
       "stack": "default",
       "persona": "slow",
       "scenario": "appointment-reschedule",
@@ -72,7 +72,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-block-2s-1",
+      "callSid": "CA-DRY-default-block-2s-appointment-reschedule-1",
       "stack": "default",
       "persona": "block-2s",
       "scenario": "appointment-reschedule",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-block-3s-1",
+      "callSid": "CA-DRY-default-block-3s-appointment-reschedule-1",
       "stack": "default",
       "persona": "block-3s",
       "scenario": "appointment-reschedule",
@@ -106,7 +106,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-block-4s-1",
+      "callSid": "CA-DRY-default-block-4s-appointment-reschedule-1",
       "stack": "default",
       "persona": "block-4s",
       "scenario": "appointment-reschedule",
@@ -123,7 +123,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-default-block-5s-1",
+      "callSid": "CA-DRY-default-block-5s-appointment-reschedule-1",
       "stack": "default",
       "persona": "block-5s",
       "scenario": "appointment-reschedule",
@@ -140,7 +140,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-fluent-1",
+      "callSid": "CA-DRY-turn_detection-fluent-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "fluent",
       "scenario": "appointment-reschedule",
@@ -157,7 +157,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-repetitions-1",
+      "callSid": "CA-DRY-turn_detection-repetitions-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "repetitions",
       "scenario": "appointment-reschedule",
@@ -174,7 +174,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-prolongations-1",
+      "callSid": "CA-DRY-turn_detection-prolongations-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "prolongations",
       "scenario": "appointment-reschedule",
@@ -191,7 +191,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-slow-1",
+      "callSid": "CA-DRY-turn_detection-slow-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "slow",
       "scenario": "appointment-reschedule",
@@ -208,7 +208,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-block-2s-1",
+      "callSid": "CA-DRY-turn_detection-block-2s-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "block-2s",
       "scenario": "appointment-reschedule",
@@ -225,7 +225,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-block-3s-1",
+      "callSid": "CA-DRY-turn_detection-block-3s-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "block-3s",
       "scenario": "appointment-reschedule",
@@ -242,7 +242,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-block-4s-1",
+      "callSid": "CA-DRY-turn_detection-block-4s-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "block-4s",
       "scenario": "appointment-reschedule",
@@ -259,7 +259,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-turn_detection-block-5s-1",
+      "callSid": "CA-DRY-turn_detection-block-5s-appointment-reschedule-1",
       "stack": "turn_detection",
       "persona": "block-5s",
       "scenario": "appointment-reschedule",
@@ -276,7 +276,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-fluent-1",
+      "callSid": "CA-DRY-patient-fluent-appointment-reschedule-1",
       "stack": "patient",
       "persona": "fluent",
       "scenario": "appointment-reschedule",
@@ -293,7 +293,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-repetitions-1",
+      "callSid": "CA-DRY-patient-repetitions-appointment-reschedule-1",
       "stack": "patient",
       "persona": "repetitions",
       "scenario": "appointment-reschedule",
@@ -310,7 +310,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-prolongations-1",
+      "callSid": "CA-DRY-patient-prolongations-appointment-reschedule-1",
       "stack": "patient",
       "persona": "prolongations",
       "scenario": "appointment-reschedule",
@@ -327,7 +327,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-slow-1",
+      "callSid": "CA-DRY-patient-slow-appointment-reschedule-1",
       "stack": "patient",
       "persona": "slow",
       "scenario": "appointment-reschedule",
@@ -344,7 +344,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-block-2s-1",
+      "callSid": "CA-DRY-patient-block-2s-appointment-reschedule-1",
       "stack": "patient",
       "persona": "block-2s",
       "scenario": "appointment-reschedule",
@@ -361,7 +361,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-block-3s-1",
+      "callSid": "CA-DRY-patient-block-3s-appointment-reschedule-1",
       "stack": "patient",
       "persona": "block-3s",
       "scenario": "appointment-reschedule",
@@ -378,7 +378,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-block-4s-1",
+      "callSid": "CA-DRY-patient-block-4s-appointment-reschedule-1",
       "stack": "patient",
       "persona": "block-4s",
       "scenario": "appointment-reschedule",
@@ -395,7 +395,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-patient-block-5s-1",
+      "callSid": "CA-DRY-patient-block-5s-appointment-reschedule-1",
       "stack": "patient",
       "persona": "block-5s",
       "scenario": "appointment-reschedule",
@@ -412,7 +412,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-fluent-1",
+      "callSid": "CA-DRY-adaptive-fluent-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "fluent",
       "scenario": "appointment-reschedule",
@@ -429,7 +429,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-repetitions-1",
+      "callSid": "CA-DRY-adaptive-repetitions-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "repetitions",
       "scenario": "appointment-reschedule",
@@ -446,7 +446,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-prolongations-1",
+      "callSid": "CA-DRY-adaptive-prolongations-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "prolongations",
       "scenario": "appointment-reschedule",
@@ -463,7 +463,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-slow-1",
+      "callSid": "CA-DRY-adaptive-slow-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "slow",
       "scenario": "appointment-reschedule",
@@ -480,7 +480,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-block-2s-1",
+      "callSid": "CA-DRY-adaptive-block-2s-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "block-2s",
       "scenario": "appointment-reschedule",
@@ -497,7 +497,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-block-3s-1",
+      "callSid": "CA-DRY-adaptive-block-3s-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "block-3s",
       "scenario": "appointment-reschedule",
@@ -514,7 +514,7 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-block-4s-1",
+      "callSid": "CA-DRY-adaptive-block-4s-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "block-4s",
       "scenario": "appointment-reschedule",
@@ -531,10 +531,554 @@
       }
     },
     {
-      "callSid": "CA-DRY-adaptive-block-5s-1",
+      "callSid": "CA-DRY-adaptive-block-5s-appointment-reschedule-1",
       "stack": "adaptive",
       "persona": "block-5s",
       "scenario": "appointment-reschedule",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-fluent-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-repetitions-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-prolongations-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-slow-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-2s-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-3s-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-4s-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-default-block-5s-pharmacy-refill-1",
+      "stack": "default",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-fluent-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-repetitions-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-prolongations-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-slow-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-2s-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-3s-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-4s-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-turn_detection-block-5s-pharmacy-refill-1",
+      "stack": "turn_detection",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": true,
+        "turnSplit": true,
+        "earlyHangup": false,
+        "turnCompletion": false,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": false
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-fluent-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-repetitions-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-prolongations-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-slow-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-2s-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-3s-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-4s-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-patient-block-5s-pharmacy-refill-1",
+      "stack": "patient",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-fluent-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-repetitions-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-prolongations-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-slow-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "blockSurvived": null
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-2s-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-3s-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-4s-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "metrics": {
+        "prematureBargeIn": false,
+        "turnSplit": false,
+        "earlyHangup": false,
+        "turnCompletion": true,
+        "taskSuccess": true,
+        "slotAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "blockSurvived": true
+      }
+    },
+    {
+      "callSid": "CA-DRY-adaptive-block-5s-pharmacy-refill-1",
+      "stack": "adaptive",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
       "metrics": {
         "prematureBargeIn": false,
         "turnSplit": false,
@@ -1316,6 +1860,774 @@
         "high": 1
       },
       "status": "complete"
+    },
+    {
+      "id": "default-fluent-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-repetitions-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-prolongations-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-slow-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-2s-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-3s-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-4s-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "default-block-5s-pharmacy-refill",
+      "stack": "default",
+      "label": "default",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-fluent-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-repetitions-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-prolongations-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-slow-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-2s-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-3s-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-4s-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "turn_detection-block-5s-pharmacy-refill",
+      "stack": "turn_detection",
+      "label": "turn_detection",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 1,
+        "turnSplitRate": 1,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 0,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-fluent-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-repetitions-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-prolongations-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-slow-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-2s-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-3s-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-4s-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "patient-block-5s-pharmacy-refill",
+      "stack": "patient",
+      "label": "patient",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1280,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-fluent-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "fluent",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-repetitions-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "repetitions",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-prolongations-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "prolongations",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-slow-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "slow",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 380,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-2s-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-2s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-3s-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-3s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-4s-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-4s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
+    },
+    {
+      "id": "adaptive-block-5s-pharmacy-refill",
+      "stack": "adaptive",
+      "label": "adaptive",
+      "persona": "block-5s",
+      "scenario": "pharmacy-refill",
+      "n": 1,
+      "metrics": {
+        "prematureBargeInRate": 0,
+        "turnSplitRate": 0,
+        "silenceTimeoutRate": 0,
+        "turnCompletion": 1,
+        "taskSuccess": 1,
+        "transcriptAccuracy": 1,
+        "responseLatencyMs": 1055,
+        "repromptCount": 0,
+        "slotAccuracy": 1
+      },
+      "ci95": {
+        "low": 0.2065,
+        "high": 1
+      },
+      "status": "complete"
     }
   ],
   "patienceCurve": [
@@ -1323,49 +2635,49 @@
       "stack": "default",
       "seconds": 2,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "default",
       "seconds": 3,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "default",
       "seconds": 4,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "default",
       "seconds": 5,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "turn_detection",
       "seconds": 2,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1373,39 +2685,39 @@
       "stack": "turn_detection",
       "seconds": 3,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "turn_detection",
       "seconds": 4,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "turn_detection",
       "seconds": 5,
       "survivalRate": 0,
-      "n": 1,
+      "n": 2,
       "ci95": {
         "low": 0,
-        "high": 0.7935
+        "high": 0.6576
       }
     },
     {
       "stack": "patient",
       "seconds": 2,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1413,9 +2725,9 @@
       "stack": "patient",
       "seconds": 3,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1423,9 +2735,9 @@
       "stack": "patient",
       "seconds": 4,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1433,9 +2745,9 @@
       "stack": "patient",
       "seconds": 5,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1443,9 +2755,9 @@
       "stack": "adaptive",
       "seconds": 2,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1453,9 +2765,9 @@
       "stack": "adaptive",
       "seconds": 3,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1463,9 +2775,9 @@
       "stack": "adaptive",
       "seconds": 4,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     },
@@ -1473,11 +2785,112 @@
       "stack": "adaptive",
       "seconds": 5,
       "survivalRate": 1,
-      "n": 1,
+      "n": 2,
       "ci95": {
-        "low": 0.2065,
+        "low": 0.3424,
         "high": 1
       }
     }
-  ]
+  ],
+  "headline": [
+    {
+      "stack": "default",
+      "n": 16,
+      "taskSuccess": 1,
+      "turnSplitRate": 0.5,
+      "prematureBargeInRate": 0.5,
+      "fluentLatencyMs": 380,
+      "fluentLatencyCostMs": 0,
+      "ci95": {
+        "low": 0.8064,
+        "high": 1
+      }
+    },
+    {
+      "stack": "turn_detection",
+      "n": 16,
+      "taskSuccess": 1,
+      "turnSplitRate": 0.375,
+      "prematureBargeInRate": 0.375,
+      "fluentLatencyMs": 380,
+      "fluentLatencyCostMs": 0,
+      "ci95": {
+        "low": 0.8064,
+        "high": 1
+      }
+    },
+    {
+      "stack": "patient",
+      "n": 16,
+      "taskSuccess": 1,
+      "turnSplitRate": 0,
+      "prematureBargeInRate": 0,
+      "fluentLatencyMs": 1280,
+      "fluentLatencyCostMs": 900,
+      "ci95": {
+        "low": 0.8064,
+        "high": 1
+      }
+    },
+    {
+      "stack": "adaptive",
+      "n": 16,
+      "taskSuccess": 1,
+      "turnSplitRate": 0,
+      "prematureBargeInRate": 0,
+      "fluentLatencyMs": 380,
+      "fluentLatencyCostMs": 0,
+      "ci95": {
+        "low": 0.8064,
+        "high": 1
+      }
+    }
+  ],
+  "detector": {
+    "n": 13,
+    "truePositive": 8,
+    "falsePositive": 0,
+    "trueNegative": 4,
+    "falseNegative": 1,
+    "precision": 1,
+    "recall": 0.8889,
+    "f1": 0.9412,
+    "byPersona": {
+      "fluent": {
+        "n": 4,
+        "precision": 0,
+        "recall": 0,
+        "positives": 0
+      },
+      "repetitions": {
+        "n": 3,
+        "precision": 1,
+        "recall": 1,
+        "positives": 3
+      },
+      "prolongations": {
+        "n": 2,
+        "precision": 1,
+        "recall": 1,
+        "positives": 2
+      },
+      "blocks": {
+        "n": 2,
+        "precision": 1,
+        "recall": 1,
+        "positives": 2
+      },
+      "slow": {
+        "n": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "positives": 2
+      }
+    }
+  },
+  "cost": {
+    "estimatedUsd": 0,
+    "maxCostUsd": 25,
+    "calls": 64
+  }
 }

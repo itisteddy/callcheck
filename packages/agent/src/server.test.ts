@@ -276,5 +276,95 @@ describe("dashboard and scorecard APIs", () => {
     expect(scorecard.rows).toHaveLength(4);
     expect(scorecard.rows[0].metrics).toHaveProperty("taskSuccess");
     expect(scorecard.rows[0].status).toBe("placeholder");
+
+    const healthz = await fetch(`http://127.0.0.1:${running.port}/healthz`).then((res) => res.json());
+    expect(healthz.ok).toBe(true);
+  });
+});
+
+describe("turn aggregator and pharmacy scenario", () => {
+  it("holds an incomplete final and merges the continuation", async () => {
+    const running = await boot("patient");
+    const socket = await connect(running.port);
+    await setupCall(socket, "patient", "CA-HOLD");
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "REF-1042", last: true, lang: "en-US" }));
+    await waitFor(socket, (message) => message.type === "text");
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "yes", last: true, lang: "en-US" }));
+    await waitFor(socket, (message) => message.type === "text");
+
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "Friday at", last: true, lang: "en-US" }));
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "2 PM", last: true, lang: "en-US" }));
+    const reply = await waitFor(socket, (message) => message.type === "text");
+    expect(String(reply.at(-1)?.token)).toMatch(/Friday/);
+    socket.close();
+  });
+
+  it("completes a pharmacy refill and accepts DTMF pickup slots", async () => {
+    const logDir = fs.mkdtempSync(path.join(os.tmpdir(), "callcheck-rx-"));
+    const running = await startServer({
+      host: "127.0.0.1",
+      port: 0,
+      mode: "patient",
+      scenario: "pharmacy-refill",
+      mockLlm: true,
+      llmProvider: "mock",
+      logDir,
+      allowInsecureWs: true,
+      scorecardDir: path.resolve("apps/scorecard"),
+      benchmarkPath: path.join(logDir, "missing-benchmark.json"),
+    });
+    servers.push(running);
+    const socket = await connect(running.port);
+    socket.send(
+      JSON.stringify({
+        type: "setup",
+        sessionId: "VX-RX",
+        callSid: "CA-RX",
+        from: "+15555550100",
+        to: "+15555550101",
+        direction: "inbound",
+        customParameters: { mode: "patient", scenario: "pharmacy-refill" },
+      }),
+    );
+    const greeting = await waitFor(socket, (message) => message.type === "text");
+    expect(String(greeting.at(-1)?.token)).toMatch(/Pharmacy/);
+
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "RX-4401", last: true, lang: "en-US" }));
+    expect(String((await waitFor(socket, (message) => message.type === "text")).at(-1)?.token)).toMatch(
+      /metformin/,
+    );
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "yes", last: true, lang: "en-US" }));
+    await waitFor(socket, (message) => message.type === "text");
+    socket.send(JSON.stringify({ type: "dtmf", digit: "5" }));
+    socket.send(JSON.stringify({ type: "dtmf", digit: "8" }));
+    expect(String((await waitFor(socket, (message) => message.type === "text")).at(-1)?.token)).toMatch(
+      /Friday/,
+    );
+    socket.send(JSON.stringify({ type: "prompt", voicePrompt: "yes", last: true, lang: "en-US" }));
+    const done = await waitFor(socket, (message) => message.type === "end");
+    expect(done.some((message) => message.type === "end")).toBe(true);
+    socket.close();
+  });
+
+  it("selects a mode from DTMF during the spoken menu", async () => {
+    const running = await boot("adaptive");
+    const socket = await connect(running.port);
+    socket.send(
+      JSON.stringify({
+        type: "setup",
+        sessionId: "VX-MENU",
+        callSid: "CA-MENU",
+        customParameters: { mode: "menu" },
+      }),
+    );
+    await waitFor(socket, (message) => message.type === "text");
+    socket.send(JSON.stringify({ type: "dtmf", digit: "3" }));
+    const after = await waitFor(
+      socket,
+      (message) => message.type === "text" && String(message.token).includes("confirmation reference"),
+    );
+    expect(after.some((message) => message.type === "config")).toBe(true);
+    socket.close();
   });
 });

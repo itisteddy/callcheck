@@ -133,6 +133,81 @@ function slotTurn(persona: PersonaId): CallerTurn {
   };
 }
 
+function pharmacyIdentifyTurn(persona: PersonaId): CallerTurn {
+  if (persona === "repetitions" || persona.startsWith("block-")) {
+    return {
+      id: "identify",
+      intendedText: "I I need prescription RX-4401",
+      segments: [speech("I I need prescription RX-4401", 1800, "repetition")],
+    };
+  }
+  if (persona === "prolongations") {
+    return {
+      id: "identify",
+      intendedText: "My prescripppption is RX-4401",
+      segments: [speech("My prescripppption is RX-4401", 1900, "prolongation")],
+    };
+  }
+  if (persona === "slow") {
+    return {
+      id: "identify",
+      intendedText: "My prescription is RX-4401",
+      segments: [
+        speech("My", 400),
+        silence(400),
+        speech("prescription", 500),
+        silence(400),
+        speech("is RX-4401", 700),
+      ],
+    };
+  }
+  return {
+    id: "identify",
+    intendedText: "My prescription is RX-4401",
+    segments: [speech("My prescription is RX-4401", 1500)],
+  };
+}
+
+function pharmacySlotTurn(persona: PersonaId): CallerTurn {
+  const block = persona.match(/^block-(\d)s$/);
+  if (block) {
+    const seconds = Number(block[1]);
+    const blockMs = seconds * 1000;
+    return {
+      id: "slot",
+      intendedText: "Friday at 3 PM",
+      blockMs,
+      segments: [speech("Friday at", 900), silence(blockMs), speech("3 PM", 700)],
+    };
+  }
+  if (persona === "slow") {
+    return {
+      id: "slot",
+      intendedText: "Friday at 3 PM",
+      segments: [speech("Friday", 500), silence(400), speech("at 3 PM", 700)],
+    };
+  }
+  if (persona === "repetitions") {
+    return {
+      id: "slot",
+      intendedText: "Friday Friday at 3 PM",
+      segments: [speech("Friday Friday at 3 PM", 1600, "repetition")],
+    };
+  }
+  if (persona === "prolongations") {
+    return {
+      id: "slot",
+      intendedText: "Fridaaay at 3 PM",
+      segments: [speech("Fridaaay at 3 PM", 1500, "prolongation")],
+    };
+  }
+  return {
+    id: "slot",
+    intendedText: "Friday at 3 PM",
+    segments: [speech("Friday at 3 PM", 1100)],
+  };
+}
+
 export const RESCHEDULE_SCENARIO: Scenario = {
   id: "appointment-reschedule",
   expectedSlots: { reference: "REF-1042", day: "Friday", time: "2:00 PM" },
@@ -153,6 +228,33 @@ export const RESCHEDULE_SCENARIO: Scenario = {
     ];
   },
 };
+
+export const PHARMACY_SCENARIO: Scenario = {
+  id: "pharmacy-refill",
+  expectedSlots: { rx: "RX-4401", day: "Friday", time: "3:00 PM" },
+  turnsFor(persona) {
+    return [
+      pharmacyIdentifyTurn(persona),
+      {
+        id: "confirm-rx",
+        intendedText: "yes",
+        segments: [speech("yes", 400)],
+      },
+      pharmacySlotTurn(persona),
+      {
+        id: "confirm-pickup",
+        intendedText: "yes",
+        segments: [speech("yes", 400)],
+      },
+    ];
+  },
+};
+
+export const SCENARIOS: readonly Scenario[] = [RESCHEDULE_SCENARIO, PHARMACY_SCENARIO];
+
+export function scenarioById(id: string | undefined): Scenario {
+  return SCENARIOS.find((scenario) => scenario.id === id) ?? RESCHEDULE_SCENARIO;
+}
 
 export function turnDurationMs(turn: CallerTurn): number {
   return turn.segments.reduce((sum, segment) => sum + segment.durationMs, 0);

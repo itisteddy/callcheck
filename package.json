@@ -9,6 +9,9 @@
   "engines": {
     "node": ">=20"
   },
+  "bin": {
+    "callcheck": "./packages/caller/dist/cli.js"
+  },
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" build",
     "typecheck": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/analyzer build && pnpm --filter @callcheck/agent build && pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" typecheck",

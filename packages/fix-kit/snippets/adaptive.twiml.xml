@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Connect action="https://YOUR_HOST/connect-action">
+    <ConversationRelay url="wss://YOUR_HOST/ws" language="en-US" turnDetection="false" interruptible="any" interruptSensitivity="high" ignoreBackchannel="false" dtmfDetection="true" partialPrompts="true" includeInPrompt="turn-state" events="speaker-events tokens-played config-updated" reportInputDuringAgentSpeech="none">
+      <Parameter name="mode" value="adaptive" />
+    </ConversationRelay>
+  </Connect>
+</Response>

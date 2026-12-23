@@ -2,11 +2,11 @@
 
 CallCheck is a voice agent that lets every caller finish, and a harness that proves it.
 
-Judges can dial the **CallCheck Line**, an appointment-rescheduling agent built on Twilio ConversationRelay. The same repository ships the **Fix Kit** (turn-taking presets and a mid-call disfluency detector) and a **Public Scorecard** dashboard. The **CallCheck Caller**, a synthetic test caller, lands in Phase 2.
+Judges can dial the **CallCheck Line**, an appointment-rescheduling agent built on Twilio ConversationRelay. The same repository ships the **Fix Kit** (turn-taking presets and a mid-call disfluency detector) and a **Public Scorecard** dashboard. The **CallCheck Caller** places synthetic 8 kHz μ-law test calls, including an offline dry-run.
 
 ## The four parts
 
-1. **CallCheck Line** (`packages/agent`) — A working ConversationRelay WebSocket server and TwiML webhook. The agent confirms a booking reference or name, offers a new day and time, and confirms the change. Four named modes are selectable by query param, TwiML `<Parameter>`, spoken menu, or keypad.
+1. **CallCheck Line** (`packages/agent`) — A working ConversationRelay WebSocket server and TwiML webhook. The agent can reschedule an appointment or refill a prescription. Four named modes are selectable by query param, TwiML `<Parameter>`, spoken menu, or keypad. Incomplete finals are held briefly by the turn aggregator so split turns do not trigger premature replies.
 2. **CallCheck Caller** (`packages/caller`) — Outbound Programmable Voice trigger plus a bidirectional Media Streams server that plays 8 kHz μ-law persona audio. `pnpm benchmark --dry-run` runs the caller against the Line with zero Twilio spend.
 3. **Public Scorecard** (`apps/scorecard`) — Landing page, live call log, JSONL replay, mode inspector, and benchmark rows badged `Simulated` or `Live PSTN`.
 4. **Fix Kit** (`packages/fix-kit`) — Typed ConversationRelay presets (`default`, `turn_detection`, `patient`, `adaptive`), a reusable adaptive disfluency detector, config-message helpers, and accessible prompt patterns.
@@ -62,7 +62,7 @@ pnpm build
 MOCK_LLM=1 pnpm start
 ```
 
-Open [http://localhost:8080](http://localhost:8080) for the dashboard. Health check: `GET /health`. TwiML: `GET /twiml?mode=patient`.
+Open [http://localhost:8080](http://localhost:8080) for the dashboard. Health check: `GET /healthz`. TwiML: `GET /twiml?mode=patient`. Pharmacy: `GET /twiml?scenario=pharmacy-refill`.
 
 Replay a full mock call without a phone:
 
@@ -76,7 +76,7 @@ Run the offline 4-mode benchmark (no Twilio spend) and refresh the scorecard:
 pnpm benchmark --dry-run
 ```
 
-The Analyzer writes `benchmarks/latest.json`. The dashboard badges those rows `Simulated` until a live PSTN report replaces them.
+The Analyzer writes `benchmarks/latest.json` for 4 stacks × 8 personas × 2 scenarios. The dashboard badges those rows `Simulated Benchmark` until a live PSTN report replaces them. Live runs accept `--max-cost-usd 25`.
 
 ### Live Twilio calls
 
@@ -110,6 +110,13 @@ Synthetic demo bookings:
 
 Try moving `REF-1042` to Friday at 2:00 PM.
 
+Pharmacy demo prescriptions:
+
+- `RX-4401` — metformin
+- `RX-7720` — albuterol inhaler
+
+Try scheduling `RX-4401` for Friday at 3:00 PM.
+
 ## Tests
 
 ```bash
@@ -119,7 +126,9 @@ pnpm build
 pnpm test
 ```
 
-Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the rescheduling state machine and slot capture, JSONL telemetry, μ-law framing, Media Streams playback, Analyzer metrics, and a dry-run comparison of Default vs Patient on a 3-second block.
+Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the turn aggregator, held-out detector precision/recall, the rescheduling and pharmacy state machines, JSONL telemetry, μ-law framing and fixture loading, Media Streams playback, Analyzer metrics, the live cost guard, and a dry-run comparison of Default vs Patient on a 3-second block.
+
+Deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## License
 

@@ -31,6 +31,7 @@ const NUMBER_WORDS: Record<string, string> = {
 export interface CapturedSlots {
   reference?: string;
   name?: string;
+  rx?: string;
   day?: string;
   time?: string;
   affirmative?: boolean;
@@ -38,9 +39,30 @@ export interface CapturedSlots {
   mode?: string;
 }
 
+const DTMF_DAYS: Record<string, string> = {
+  "1": "Monday",
+  "2": "Tuesday",
+  "3": "Wednesday",
+  "4": "Thursday",
+  "5": "Friday",
+};
+
+const DTMF_TIMES: Record<string, string> = {
+  "1": "9:00 AM",
+  "2": "9:30 AM",
+  "3": "10:00 AM",
+  "4": "11:00 AM",
+  "5": "1:00 PM",
+  "6": "2:00 PM",
+  "7": "2:30 PM",
+  "8": "3:00 PM",
+  "9": "4:00 PM",
+};
+
 export function normalizeSpeech(text: string): string {
   return text
     .toLowerCase()
+    .replace(/([a-z])\1{2,}/g, "$1")
     .replace(/[^\w\s:-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -62,6 +84,25 @@ export function extractReference(text: string): string | undefined {
   if (/^\d{4}$/.test(spoken) || spokenMatch) {
     const digits = spokenMatch?.[1] ?? spoken;
     if (digits === "1042" || digits === "2088") return `REF-${digits}`;
+  }
+  return undefined;
+}
+
+export function extractRx(text: string): string | undefined {
+  const compact = text.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const direct = compact.match(/RX(\d{4})/);
+  if (direct) return `RX-${direct[1]}`;
+
+  const spoken = normalizeSpeech(text)
+    .split(" ")
+    .map((token) => NUMBER_WORDS[token] ?? token)
+    .join("");
+  const spokenMatch = spoken.toUpperCase().match(/RX(\d{4})/) ?? spoken.match(/(\d{4})/);
+  if (spokenMatch && /rx|prescription|refill/i.test(text + spoken)) {
+    return `RX-${spokenMatch[1]}`;
+  }
+  if (spokenMatch && (spokenMatch[1] === "4401" || spokenMatch[1] === "7720")) {
+    return `RX-${spokenMatch[1]}`;
   }
   return undefined;
 }
@@ -143,6 +184,7 @@ export function captureSlots(text: string): CapturedSlots {
   return {
     reference: extractReference(text),
     name: extractName(text),
+    rx: extractRx(text),
     day: extractDay(text),
     time: extractTime(text),
     mode: extractMode(text),
@@ -154,4 +196,30 @@ export function digitsToReference(digits: string): string | undefined {
   const clean = digits.replace(/\D/g, "");
   if (clean.length >= 4) return `REF-${clean.slice(-4)}`;
   return undefined;
+}
+
+export function digitsToRx(digits: string): string | undefined {
+  const clean = digits.replace(/\D/g, "");
+  if (clean.length >= 4) return `RX-${clean.slice(-4)}`;
+  return undefined;
+}
+
+export function dtmfDay(digit: string): string | undefined {
+  return DTMF_DAYS[digit];
+}
+
+export function dtmfTime(digit: string): string | undefined {
+  return DTMF_TIMES[digit];
+}
+
+/** Map keypad input during slot capture: day digit, time digit, or day+time pair. */
+export function captureDtmfSlot(digits: string): { day?: string; time?: string } {
+  const clean = digits.replace(/\D/g, "");
+  if (clean.length === 1) {
+    return { day: dtmfDay(clean) };
+  }
+  if (clean.length >= 2) {
+    return { day: dtmfDay(clean[0]!), time: dtmfTime(clean[1]!) };
+  }
+  return {};
 }

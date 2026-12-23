@@ -38,6 +38,9 @@ export interface ScorecardPayload {
   generatedAt: string | null;
   rows: ScorecardRow[];
   patienceCurve: PatiencePoint[];
+  headline?: unknown[];
+  detector?: unknown;
+  cost?: unknown;
 }
 
 const EMPTY_METRICS: ScorecardMetricSet = {
@@ -79,19 +82,25 @@ export function loadScorecardPayload(benchmarkPath: string): ScorecardPayload {
       generatedAt?: string;
       rows?: ScorecardRow[];
       patienceCurve?: PatiencePoint[];
+      headline?: unknown[];
+      detector?: unknown;
+      cost?: unknown;
     };
     if (parsed.rows && parsed.rows.length > 0) {
       return {
-        phase: 2,
+        phase: 3,
         source: parsed.mode === "live_pstn" ? "live_pstn" : "simulated",
         generatedAt: parsed.generatedAt ?? null,
         rows: parsed.rows,
         patienceCurve: parsed.patienceCurve ?? [],
+        headline: parsed.headline ?? [],
+        detector: parsed.detector,
+        cost: parsed.cost,
       };
     }
   }
   return {
-    phase: 2,
+    phase: 3,
     source: "placeholder",
     generatedAt: null,
     rows: placeholderScorecard(),

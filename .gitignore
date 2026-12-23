@@ -11,4 +11,5 @@ logs/
 *.log
 .vite/
 apps/scorecard/dist/
+apps/scorecard/data/
 packages/*/dist/

@@ -10,6 +10,7 @@ export interface TwimlOptions {
   welcomeGreeting?: string;
   hints?: string;
   language?: string;
+  extraParameters?: Record<string, string>;
 }
 
 const DEFAULT_HINTS =
@@ -61,6 +62,10 @@ export function generateConversationRelayTwiml(options: TwimlOptions): string {
     `  ${connectOpen}`,
     `    <ConversationRelay ${renderAttributes(relayAttrs)}>`,
     `      <Parameter name="mode" value="${escapeXml(parameterMode)}" />`,
+    ...Object.entries(options.extraParameters ?? {}).map(
+      ([name, value]) =>
+        `      <Parameter name="${escapeXml(name)}" value="${escapeXml(value)}" />`,
+    ),
     "    </ConversationRelay>",
     "  </Connect>",
     "</Response>",

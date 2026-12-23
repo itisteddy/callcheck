@@ -1,6 +1,8 @@
 import {
   DisfluencyDetector,
+  PHARMACY_SPOKEN,
   SPOKEN,
+  TurnAggregator,
   buildPatientSwitchMessage,
   getPreset,
   parseMode,
@@ -9,6 +11,7 @@ import {
 import type { WebSocket } from "ws";
 import type { AgentConfig } from "./config.js";
 import { createLlmAdapter } from "./llm/adapter.js";
+import { parseScenario, type CallScenario } from "./llm/mock.js";
 import type { LlmAdapter } from "./llm/types.js";
 import {
   endSession,
@@ -38,13 +41,18 @@ export class ConversationSession {
   private callSid = "unknown";
   private sessionId: string | undefined;
   private mode: CallCheckMode;
+  private scenario: CallScenario;
   private llm: LlmAdapter;
   private detector = new DisfluencyDetector();
+  private aggregator: TurnAggregator;
   private history: Array<{ role: "user" | "assistant"; content: string }> = [];
   private speaking = false;
   private closed = false;
   private choosingMode = false;
   private pendingDtmf = "";
+  private inSlotCapture = false;
+  private holdTimer: NodeJS.Timeout | undefined;
+  private holdGeneration = 0;
   private readonly now: () => number;
 
   constructor(
@@ -52,7 +60,9 @@ export class ConversationSession {
     private readonly deps: SessionDeps,
   ) {
     this.mode = deps.config.mode;
-    this.llm = createLlmAdapter(deps.config, this.mode);
+    this.scenario = deps.config.scenario;
+    this.llm = createLlmAdapter(deps.config, this.mode, this.scenario);
+    this.aggregator = new TurnAggregator(deps.config.turnHoldMs);
     this.now = deps.now ?? Date.now;
   }
 
@@ -85,6 +95,7 @@ export class ConversationSession {
   hangup(reason = "socket_closed"): void {
     if (this.closed) return;
     this.closed = true;
+    this.clearHold();
     this.log("hangup", { reason });
   }
 
@@ -93,20 +104,24 @@ export class ConversationSession {
     this.sessionId = message.sessionId;
     const requested = message.customParameters?.mode;
     this.mode = parseMode(requested, this.deps.config.mode);
-    this.llm = createLlmAdapter(this.deps.config, this.mode);
+    this.scenario = parseScenario(message.customParameters?.scenario ?? this.deps.config.scenario);
+    this.llm = createLlmAdapter(this.deps.config, this.mode, this.scenario);
     this.llm.reset?.();
+    this.aggregator.reset();
     this.choosingMode = requested === "menu" || requested === "";
+    this.inSlotCapture = false;
 
     this.log("setup", {
       from: message.from,
       to: message.to,
       direction: message.direction,
+      scenario: this.scenario,
       customParameters: message.customParameters ?? {},
     });
 
-    const greeting = this.choosingMode
-      ? `${SPOKEN.greeting} ${SPOKEN.modeMenu}`
-      : SPOKEN.greeting;
+    const greetingBase =
+      this.scenario === "pharmacy-refill" ? PHARMACY_SPOKEN.greeting : SPOKEN.greeting;
+    const greeting = this.choosingMode ? `${greetingBase} ${SPOKEN.modeMenu}` : greetingBase;
     this.speak(greeting);
   }
 
@@ -131,16 +146,50 @@ export class ConversationSession {
 
     if (!last) return;
 
+    const decision = this.aggregator.ingest(text);
+    if (decision.action === "hold") {
+      this.log("turn_hold", {
+        text: decision.text,
+        reason: decision.reason,
+        holdMs: decision.holdMs,
+      });
+      this.scheduleHold(decision.holdMs);
+      return;
+    }
+
+    this.clearHold();
+    await this.handleFinalUtterance(decision.text);
+  }
+
+  private scheduleHold(holdMs: number): void {
+    this.clearHold();
+    const generation = ++this.holdGeneration;
+    this.holdTimer = setTimeout(() => {
+      if (generation !== this.holdGeneration || this.closed) return;
+      const flushed = this.aggregator.flush();
+      if (!flushed) return;
+      void this.handleFinalUtterance(flushed.text);
+    }, holdMs);
+  }
+
+  private clearHold(): void {
+    if (this.holdTimer) {
+      clearTimeout(this.holdTimer);
+      this.holdTimer = undefined;
+    }
+    this.holdGeneration += 1;
+  }
+
+  private async handleFinalUtterance(text: string): Promise<void> {
     if (this.choosingMode) {
       const chosen = this.parseSpokenMode(text);
       if (chosen) {
         this.applyMode(chosen, "spoken");
         this.choosingMode = false;
-        this.speak(SPOKEN.greeting);
+        this.speak(this.scenario === "pharmacy-refill" ? PHARMACY_SPOKEN.greeting : SPOKEN.greeting);
         return;
       }
     }
-
     await this.respond(text);
   }
 
@@ -165,7 +214,7 @@ export class ConversationSession {
       this.applyMode(MODE_BY_DIGIT[digit]!, "dtmf");
       this.choosingMode = false;
       this.pendingDtmf = "";
-      this.speak(SPOKEN.greeting);
+      this.speak(this.scenario === "pharmacy-refill" ? PHARMACY_SPOKEN.greeting : SPOKEN.greeting);
       return;
     }
 
@@ -177,7 +226,9 @@ export class ConversationSession {
     }
 
     this.pendingDtmf += digit;
-    if (this.pendingDtmf.length >= 4) {
+    const slotReady = this.inSlotCapture && this.pendingDtmf.replace(/\D/g, "").length >= 2;
+    const idReady = !this.inSlotCapture && this.pendingDtmf.replace(/\D/g, "").length >= 4;
+    if (slotReady || idReady) {
       const digits = this.pendingDtmf;
       this.pendingDtmf = "";
       await this.respond("", digits);
@@ -246,6 +297,7 @@ export class ConversationSession {
         this.history.push({ role: "user", content: utterance });
       }
       this.history.push({ role: "assistant", content: output.say });
+      this.inSlotCapture = /day and time|pick it up|what time/i.test(output.say);
       this.speak(output.say);
       if (output.hangup) {
         this.send(endSession("booking_complete"));
@@ -266,10 +318,10 @@ export class ConversationSession {
   private applyMode(mode: CallCheckMode, source: string): void {
     const previous = this.mode;
     this.mode = mode;
-    this.llm = createLlmAdapter(this.deps.config, mode);
+    this.llm = createLlmAdapter(this.deps.config, mode, this.scenario);
     this.llm.reset?.();
     const preset = getPreset(mode);
-    const target = mode === "adaptive" ? preset.start : preset.start;
+    const target = preset.start;
     this.send({
       type: "config",
       session: {

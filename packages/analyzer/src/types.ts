@@ -105,4 +105,30 @@ export interface BenchmarkReport {
   calls: ScoredCall[];
   rows: ScorecardRow[];
   patienceCurve: PatiencePoint[];
+  detector?: {
+    n: number;
+    precision: number;
+    recall: number;
+    f1: number;
+    truePositive: number;
+    falsePositive: number;
+    trueNegative: number;
+    falseNegative: number;
+    byPersona: Record<string, { n: number; precision: number; recall: number; positives: number }>;
+  };
+  headline?: Array<{
+    stack: StackId;
+    n: number;
+    taskSuccess: number | null;
+    turnSplitRate: number | null;
+    prematureBargeInRate: number | null;
+    fluentLatencyMs: number | null;
+    fluentLatencyCostMs: number | null;
+    ci95: ConfidenceInterval | null;
+  }>;
+  cost?: {
+    estimatedUsd: number;
+    maxCostUsd: number | null;
+    calls: number;
+  };
 }

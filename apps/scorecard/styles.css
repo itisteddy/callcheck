@@ -93,6 +93,7 @@ label.file input { display: none; }
 
 .grid { display: grid; gap: 14px; margin: 18px 0 36px; }
 .grid.four { grid-template-columns: repeat(4, 1fr); }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
 article, .split, .table-wrap, .call-list, .event-stream, .meta {
   background: var(--bg-elev);
   border: 1px solid var(--line);
@@ -146,12 +147,46 @@ th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-s
   padding: 2px 8px;
   font-size: 0.78rem;
 }
+.badge { font-size: 0.95rem; padding: 6px 12px; margin-bottom: 12px; }
+.badge[data-source="simulated"] { border-color: var(--accent-2); color: var(--accent-2); }
+.badge[data-source="live_pstn"] { border-color: var(--accent); color: var(--accent); }
+.curve { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.curve-card { min-height: 220px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 140px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.78rem; }
+.bar { width: 100%; background: linear-gradient(180deg, var(--accent), #2f6f8f); border-radius: 8px 8px 0 0; min-height: 4px; }
+.timeline { list-style: none; margin: 0 14px 14px; padding: 8px 0 8px 18px; border-left: 2px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; margin: 0 0 12px -25px; }
+.timeline .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); margin-top: 6px; }
+.timeline .caller .dot { background: var(--accent); }
+.timeline .hold .dot { background: var(--accent-2); }
+.timeline .barge .dot { background: var(--danger); }
+.timeline .adapt .dot { background: #7aa2e0; }
+.timeline p { margin: 0; color: var(--muted); }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+  overflow-x: auto;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.badge {
+  font-size: 1.05rem;
+  padding: 8px 14px;
+  margin: 8px 0 16px;
+  font-weight: 700;
+}
+.table-wrap, article, .curve-card { max-width: 100%; }
+body { overflow-x: hidden; }
 dl.preset { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.88rem; }
 dl.preset dt { color: var(--muted); }
 footer { padding: 10px 0 40px; }
 
 @media (max-width: 900px) {
-  .grid.four, .split { grid-template-columns: 1fr; }
+  .grid.four, .grid.two, .curve, .split { grid-template-columns: 1fr; }
   .split aside { border-right: 0; border-bottom: 1px solid var(--line); }
   .event-stream li { grid-template-columns: 1fr; }
 }

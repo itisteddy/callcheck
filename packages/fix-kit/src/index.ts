@@ -40,7 +40,28 @@ export type { TwimlOptions } from "./twiml.js";
 export { DisfluencyDetector, analyzeTranscript } from "./detector.js";
 
 export {
+  DEFAULT_TURN_HOLD_MS,
+  DISFLUENT_TURN_HOLD_MS,
+  TurnAggregator,
+  inspectTurnCompleteness,
+  looksIncompleteTurn,
+} from "./turn-aggregator.js";
+export type { AggregatorDecision, IncompleteReason, IncompleteTurn } from "./turn-aggregator.js";
+
+export { HELD_OUT_DETECTOR_CASES, evaluateDetector } from "./detector-eval.js";
+export type { DetectorEvalResult, HeldOutCase } from "./detector-eval.js";
+
+export {
+  NODE_CONFIG_HELPER,
+  PYTHON_CONFIG_HELPER,
+  allTwimlSnippets,
+  twimlSnippet,
+} from "./snippets.js";
+
+export {
   ACCESSIBLE_PROMPT_PATTERNS,
   SPOKEN,
+  PHARMACY_SPOKEN,
+  buildPharmacySystemPrompt,
   buildRescheduleSystemPrompt,
 } from "./prompts.js";

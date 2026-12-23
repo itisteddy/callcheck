@@ -38,6 +38,15 @@ describe("rescheduling state machine", () => {
     expect(turn.state.appointment?.reference).toBe("REF-1042");
   });
 
+  it("captures a keypad day and time during slot selection", () => {
+    let state = createConversationState();
+    state = handleConversationTurn(state, "REF-1042").state;
+    state = handleConversationTurn(state, "yes").state;
+    const turn = handleConversationTurn(state, "", "56");
+    expect(turn.state.phase).toBe("confirm_booking");
+    expect(turn.say).toMatch(/Friday/);
+  });
+
   it("rejects a closed slot and stays in choose_slot", () => {
     let state = createConversationState();
     state = handleConversationTurn(state, "Alex Rivera").state;
