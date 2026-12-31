@@ -5,6 +5,8 @@ export type {
   CallMetrics,
   ConfidenceInterval,
   LabeledTurn,
+  LiveFailure,
+  LiveFailureStatus,
   MetricSet,
   PatiencePoint,
   ScoredCall,

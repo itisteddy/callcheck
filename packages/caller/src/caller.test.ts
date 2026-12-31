@@ -80,15 +80,22 @@ describe("caller TwiML and outbound trigger", () => {
 });
 
 describe("Media Streams server", () => {
-  it("plays PCMU frames after a start event", async () => {
-    const server = await startCallerServer({ host: "127.0.0.1", port: 0, persona: "fluent" });
-    const socket = new WebSocket(`ws://127.0.0.1:${server.port}`);
+  it("plays PCMU frames after agent audio (turn-taking)", async () => {
+    const { sendFakeAgentAudio } = await import("./fake-twilio.js");
+    const server = await startCallerServer({
+      host: "127.0.0.1",
+      port: 0,
+      allowUnauthenticated: true,
+      forceFallbackSpeech: true,
+      realtime: false,
+    });
+    const socket = new WebSocket(`ws://127.0.0.1:${server.port}/stream?persona=fluent`);
     await new Promise<void>((resolve, reject) => {
       socket.once("open", () => resolve());
       socket.once("error", reject);
     });
     const firstMedia = new Promise<Record<string, unknown>>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("no media")), 3000);
+      const timer = setTimeout(() => reject(new Error("no media")), 5000);
       socket.on("message", (data) => {
         const message = JSON.parse(String(data)) as Record<string, unknown>;
         if (message.event === "media") {
@@ -104,6 +111,7 @@ describe("Media Streams server", () => {
         start: { streamSid: "MZ123", callSid: "CA123" },
       }),
     );
+    await sendFakeAgentAudio(socket, "MZ123", 500);
     const media = await firstMedia;
     const payload = (media.media as { payload: string }).payload;
     expect(Buffer.from(payload, "base64")).toHaveLength(FRAME_SAMPLES);

@@ -70,4 +70,4 @@ Open `http://localhost:8080`. Signature validation stays off unless `VALIDATE_TW
 
 ## Live PSTN budget
 
-`pnpm benchmark --max-cost-usd 25` estimates inbound, outbound, ConversationRelay, and Media Streams cost before placing calls. Dry-run spend is $0. Do not start a live matrix that estimates above the remaining credit.
+`pnpm benchmark --max-cost-usd 25` estimates inbound, outbound, ConversationRelay, and Media Streams cost before placing calls, then tracks spend per cell. Dry-run spend is $0. Do not start a live matrix that estimates above the remaining credit. Require `TWILIO_DESTINATION_ALLOWLIST` and `CALLER_AUTH_TOKEN`. Full zero-to-live steps: [LIVE_BENCHMARK.md](./LIVE_BENCHMARK.md).

@@ -77,9 +77,11 @@ Phase 2 reads these traces to compute turn-split rate, barge-in, task success, a
 
 ## CallCheck Caller
 
-`packages/caller` places outbound Programmable Voice calls and hosts a bidirectional Media Streams WebSocket. Persona audio is 8 kHz μ-law in 20 ms frames. Personas cover a fluent baseline, repetitions, prolongations, slow speech, and 2/3/4/5 second blocks inside a multi-turn reschedule script.
+`packages/caller` places outbound Programmable Voice calls and hosts a bidirectional Media Streams WebSocket. Persona audio is 8 kHz μ-law in 20 ms frames synthesized with **eSpeak NG** (GPL-3.0-or-later, system binary). Personas cover a fluent baseline, repetitions, prolongations, slow speech, and 2/3/4/5 second blocks inside multi-turn reschedule and pharmacy scripts. The live session waits for agent speech, plays the next turn, and re-speaks on short correction/reprompt replies.
 
-`--dry-run` does not call Twilio. It renders the same PCMU frames, models ConversationRelay end-of-turn behavior for the active mode, and drives the real CallCheck Line over its WebSocket. Adaptive hold time follows the Line's mid-call `config` switch.
+`--dry-run` does not call Twilio. It renders PCMU frames (fast fallback synthesizer), models ConversationRelay end-of-turn behavior for the active mode, and drives the real CallCheck Line over its WebSocket. Adaptive hold time follows the Line's mid-call `config` switch.
+
+Live runs (`pnpm benchmark`, `--smoke`, or mode/persona/scenario filters) enforce destination allowlists, `CALLER_AUTH_TOKEN` on public caller endpoints, hard `--max-cost-usd` checks before and during the matrix, and per-call duration/retry bounds. Traces are correlated with the analyzer and published as `mode: "live_pstn"` only.
 
 ## Analyzer
 
@@ -94,6 +96,6 @@ Phase 2 reads these traces to compute turn-split rate, barge-in, task success, a
 - Scorecard headline table, visual patience curve, and JSONL timeline inspector.
 - `/healthz`, optional Twilio signature validation, and outbound callback allowlist/rate limits.
 
-## Still waiting on live credit
+## Live path status
 
-Conversation Intelligence transcripts, dual-channel recording analysis, and the live PSTN matrix wait for account credit. The dry-run suite is the offline gate.
+The live matrix runner, turn-taking Media Streams server, speech synthesis, budget/allowlist/auth gates, and offline fakes are in-tree. The dry-run suite remains the zero-spend gate. Placing real PSTN calls still requires Twilio credit, public WSS URLs, and the steps in [docs/LIVE_BENCHMARK.md](docs/LIVE_BENCHMARK.md).

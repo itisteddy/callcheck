@@ -7,7 +7,7 @@ Judges can dial the **CallCheck Line**, an appointment-rescheduling agent built 
 ## The four parts
 
 1. **CallCheck Line** (`packages/agent`) — A working ConversationRelay WebSocket server and TwiML webhook. The agent can reschedule an appointment or refill a prescription. Four named modes are selectable by query param, TwiML `<Parameter>`, spoken menu, or keypad. Incomplete finals are held briefly by the turn aggregator so split turns do not trigger premature replies.
-2. **CallCheck Caller** (`packages/caller`) — Outbound Programmable Voice trigger plus a bidirectional Media Streams server that plays 8 kHz μ-law persona audio. `pnpm benchmark --dry-run` runs the caller against the Line with zero Twilio spend.
+2. **CallCheck Caller** (`packages/caller`) — Outbound Programmable Voice trigger plus a bidirectional Media Streams server that plays intelligible 8 kHz μ-law persona speech (eSpeak NG), takes turns with the agent, and scores live matrices into the scorecard. `pnpm benchmark --dry-run` runs offline with zero Twilio spend; `pnpm benchmark --smoke` is the one-call live gate.
 3. **Public Scorecard** (`apps/scorecard`) — Landing page, live call log, JSONL replay, mode inspector, and benchmark rows badged `Simulated` or `Live PSTN`.
 4. **Fix Kit** (`packages/fix-kit`) — Typed ConversationRelay presets (`default`, `turn_detection`, `patient`, `adaptive`), a reusable adaptive disfluency detector, config-message helpers, and accessible prompt patterns.
 
@@ -76,7 +76,7 @@ Run the offline 4-mode benchmark (no Twilio spend) and refresh the scorecard:
 pnpm benchmark --dry-run
 ```
 
-The Analyzer writes `benchmarks/latest.json` for 4 stacks × 8 personas × 2 scenarios. The dashboard badges those rows `Simulated Benchmark` until a live PSTN report replaces them. Live runs accept `--max-cost-usd 25`.
+The Analyzer writes `benchmarks/latest.json` for 4 stacks × 8 personas × 2 scenarios. The dashboard badges those rows `Simulated Benchmark` until a live PSTN report replaces them. Live runs always write `mode: "live_pstn"` and accept `--max-cost-usd 25`, destination allowlists, and per-call duration bounds.
 
 ### Live Twilio calls
 
@@ -89,6 +89,17 @@ MOCK_LLM=1   # or set LLM_PROVIDER and the matching API key
 ```
 
 Optional: `TWILIO_AUTH_TOKEN` and `VALIDATE_TWILIO_SIGNATURE=1`.
+
+Live benchmark matrix (after credit is available) — see the full runbook in [docs/LIVE_BENCHMARK.md](docs/LIVE_BENCHMARK.md):
+
+```bash
+# Install speech deps once: sudo apt-get install -y espeak-ng sox
+pnpm benchmark --smoke --max-cost-usd 1 --start-caller
+pnpm benchmark --mode patient --persona block-3s --scenario appointment-reschedule
+pnpm benchmark --max-cost-usd 25   # full 4×8×2 matrix when budget allows
+```
+
+Live calls require `TWILIO_DESTINATION_ALLOWLIST`, `CALLER_AUTH_TOKEN`, and the caller Media Stream URLs. Partial failures are recorded under `failures` and are never labeled simulated.
 
 ### LLM providers
 
@@ -126,9 +137,9 @@ pnpm build
 pnpm test
 ```
 
-Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the turn aggregator, held-out detector precision/recall, the rescheduling and pharmacy state machines, JSONL telemetry, μ-law framing and fixture loading, Media Streams playback, Analyzer metrics, the live cost guard, and a dry-run comparison of Default vs Patient on a 3-second block.
+Vitest covers TwiML for all four modes, the ConversationRelay setup/prompt/interrupt/DTMF flows, Adaptive disfluency detection and `config` emission, the turn aggregator, held-out detector precision/recall, the rescheduling and pharmacy state machines, JSONL telemetry, μ-law framing and fixture loading, Media Streams turn-taking, Analyzer metrics, the live cost guard, allowlist/auth, live-matrix fakes (missing audio/traces, timeouts, budget exhaustion, disallowed numbers), speech intelligibility, and a dry-run comparison of Default vs Patient on a 3-second block.
 
-Deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Live matrix runbook: [docs/LIVE_BENCHMARK.md](docs/LIVE_BENCHMARK.md).
 
 ## License
 

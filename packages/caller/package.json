@@ -13,9 +13,10 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js dist/start-server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "benchmark": "tsx src/cli.ts",
+    "start": "tsx src/start-server.ts",
     "test": "vitest run"
   },
   "dependencies": {
