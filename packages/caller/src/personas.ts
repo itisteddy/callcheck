@@ -1,5 +1,5 @@
 import type { CallCheckMode } from "@callcheck/fix-kit";
-import { framesForDuration } from "./mulaw.js";
+import { renderSpeechTurnFrames } from "./speech.js";
 
 export type PersonaId =
   | "fluent"
@@ -260,10 +260,12 @@ export function turnDurationMs(turn: CallerTurn): number {
   return turn.segments.reduce((sum, segment) => sum + segment.durationMs, 0);
 }
 
-export function renderTurnFrames(turn: CallerTurn): Buffer[] {
-  return turn.segments.flatMap((segment) =>
-    framesForDuration(segment.durationMs, segment.kind === "silence" ? "silence" : "speech"),
-  );
+/**
+ * Render μ-law frames for a persona turn.
+ * Live and dry-run share this path; speech uses eSpeak NG when available.
+ */
+export function renderTurnFrames(turn: CallerTurn, options: { forceFallback?: boolean } = {}): Buffer[] {
+  return renderSpeechTurnFrames(turn, options);
 }
 
 export interface HoldProfile {

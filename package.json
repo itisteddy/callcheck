@@ -21,7 +21,8 @@
     "dev": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent dev",
     "start": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent start",
     "simulate": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/agent simulate",
-    "benchmark": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/analyzer build && pnpm --filter @callcheck/agent build && pnpm --filter @callcheck/caller benchmark"
+    "benchmark": "pnpm --filter @callcheck/fix-kit build && pnpm --filter @callcheck/analyzer build && pnpm --filter @callcheck/agent build && pnpm --filter @callcheck/caller benchmark",
+    "caller": "pnpm --filter @callcheck/caller start"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

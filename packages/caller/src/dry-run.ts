@@ -138,7 +138,8 @@ async function playTurn(
   let switched = patientActive;
 
   // Exercise the same PCMU frame path the live Media Stream uses.
-  const frames = renderTurnFrames(turn);
+  // Dry-run drives the Line with text prompts; audio uses the fast fallback synthesizer.
+  const frames = renderTurnFrames(turn, { forceFallback: true });
   await playFrames({ send: () => undefined }, "MZ-DRY", frames, { realtime: false });
 
   for (const segment of turn.segments) {

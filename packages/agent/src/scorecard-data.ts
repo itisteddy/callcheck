@@ -41,6 +41,7 @@ export interface ScorecardPayload {
   headline?: unknown[];
   detector?: unknown;
   cost?: unknown;
+  failures?: unknown[];
 }
 
 const EMPTY_METRICS: ScorecardMetricSet = {
@@ -85,6 +86,7 @@ export function loadScorecardPayload(benchmarkPath: string): ScorecardPayload {
       headline?: unknown[];
       detector?: unknown;
       cost?: unknown;
+      failures?: unknown[];
     };
     if (parsed.rows && parsed.rows.length > 0) {
       return {
@@ -96,6 +98,7 @@ export function loadScorecardPayload(benchmarkPath: string): ScorecardPayload {
         headline: parsed.headline ?? [],
         detector: parsed.detector,
         cost: parsed.cost,
+        failures: parsed.failures ?? [],
       };
     }
   }

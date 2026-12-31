@@ -205,6 +205,7 @@ export function buildReport(
     generatedAt?: string;
     detector?: BenchmarkReport["detector"];
     cost?: BenchmarkReport["cost"];
+    failures?: BenchmarkReport["failures"];
   },
 ): BenchmarkReport {
   const groups = new Map<string, ScoredCall[]>();
@@ -244,6 +245,7 @@ export function buildReport(
     calls,
     rows,
     patienceCurve,
+    failures: options.failures,
     headline: headlineRows(calls),
     detector: options.detector,
     cost: options.cost,

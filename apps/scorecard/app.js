@@ -244,17 +244,27 @@ async function loadScorecard() {
     scorecardBadge.dataset.source = source;
   }
   if (scorecardNote) {
+    const failureCount = Array.isArray(data.failures) ? data.failures.length : 0;
     scorecardNote.textContent =
       source === "simulated"
-        ? "These cells are from an offline dry-run. Live PSTN runs will replace them."
+        ? "These cells are from an offline dry-run. Live PSTN runs will replace them. Never treat this badge as live."
         : source === "live_pstn"
-          ? "These cells are from live PSTN benchmark calls."
+          ? failureCount
+            ? `Live PSTN benchmark calls. ${failureCount} cell(s) failed, timed out, or lacked traces and are listed below — not scored as success.`
+            : "These cells are from live PSTN benchmark calls."
           : "Placeholder rows use the live schema. Run pnpm benchmark --dry-run to fill them.";
   }
   if (detectorMetrics) {
+    const failureSummary =
+      Array.isArray(data.failures) && data.failures.length
+        ? ` · failures ${data.failures.length} (${data.failures
+            .slice(0, 4)
+            .map((row) => `${row.stack}/${row.persona}/${row.status}`)
+            .join(", ")}${data.failures.length > 4 ? ", …" : ""})`
+        : "";
     detectorMetrics.textContent = data.detector
-      ? `Held-out detector · precision ${fmt(data.detector.precision)} · recall ${fmt(data.detector.recall)} · F1 ${fmt(data.detector.f1)} · n=${data.detector.n}`
-      : "Detector metrics appear after the next benchmark run.";
+      ? `Held-out detector · precision ${fmt(data.detector.precision)} · recall ${fmt(data.detector.recall)} · F1 ${fmt(data.detector.f1)} · n=${data.detector.n}${failureSummary}`
+      : `Detector metrics appear after the next benchmark run.${failureSummary}`;
   }
   const headline = data.headline || [];
   if (headlineBody) {

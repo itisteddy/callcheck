@@ -98,6 +98,24 @@ export interface PatiencePoint {
   ci95: ConfidenceInterval | null;
 }
 
+export type LiveFailureStatus =
+  | "failed"
+  | "timeout"
+  | "missing_trace"
+  | "missing_audio"
+  | "disallowed"
+  | "budget_exhausted"
+  | "cancelled";
+
+export interface LiveFailure {
+  callSid?: string;
+  stack: StackId;
+  persona: string;
+  scenario: string;
+  status: LiveFailureStatus;
+  error?: string;
+}
+
 export interface BenchmarkReport {
   mode: BenchmarkMode;
   generatedAt: string;
@@ -105,6 +123,8 @@ export interface BenchmarkReport {
   calls: ScoredCall[];
   rows: ScorecardRow[];
   patienceCurve: PatiencePoint[];
+  /** Honest record of cells that did not produce a scored live result. Never present on simulated reports as live. */
+  failures?: LiveFailure[];
   detector?: {
     n: number;
     precision: number;
@@ -128,7 +148,11 @@ export interface BenchmarkReport {
   }>;
   cost?: {
     estimatedUsd: number;
+    spentUsd?: number;
     maxCostUsd: number | null;
     calls: number;
+    plannedCalls?: number;
+    completedCalls?: number;
+    failedCalls?: number;
   };
 }

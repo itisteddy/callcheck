@@ -37,6 +37,37 @@ export function assertBudget(estimate: CostEstimate, maxCostUsd: number | undefi
   }
 }
 
+/** Running spend tracker used during a live matrix. */
+export class BudgetTracker {
+  spentUsd = 0;
+  completedCalls = 0;
+
+  constructor(private readonly maxCostUsd: number) {}
+
+  costForNextCall(minutesPerCall = COST_MODEL.assumedMinutesPerCall): number {
+    return estimateLiveCost(1, minutesPerCall).usd;
+  }
+
+  canAffordNext(minutesPerCall = COST_MODEL.assumedMinutesPerCall): boolean {
+    return this.spentUsd + this.costForNextCall(minutesPerCall) <= this.maxCostUsd + 1e-9;
+  }
+
+  assertCanAffordNext(minutesPerCall = COST_MODEL.assumedMinutesPerCall): void {
+    if (!this.canAffordNext(minutesPerCall)) {
+      throw new Error(
+        `Budget exhausted: spent $${this.spentUsd.toFixed(4)} of $${this.maxCostUsd.toFixed(2)}; next call would exceed the cap.`,
+      );
+    }
+  }
+
+  recordCall(minutes = COST_MODEL.assumedMinutesPerCall): number {
+    const cost = estimateLiveCost(1, minutes).usd;
+    this.spentUsd = Number((this.spentUsd + cost).toFixed(4));
+    this.completedCalls += 1;
+    return cost;
+  }
+}
+
 export function parseMaxCostUsd(argv: string[], envValue = process.env.MAX_COST_USD): number | undefined {
   const index = argv.indexOf("--max-cost-usd");
   if (index >= 0) {
